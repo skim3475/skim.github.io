@@ -41,7 +41,7 @@ nav b{flex:none;font-weight:700;font-size:19px;letter-spacing:-.02em}nav b a{tex
 h1{font-size:clamp(29px,3.5vw,40px);text-wrap:balance;line-height:1.1;letter-spacing:-.035em;font-weight:600;margin-bottom:18px}
 .lead{font-size:18px;max-width:32em}.lead+.lead{margin-top:12px}
 .pic{display:block;width:min(100%,380px);margin:auto;padding:0;border:0;background:none;text-align:center}
-.pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;view-transition-name:grad;transition:transform .4s}
+.pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;transition:transform .4s}
 .pic:hover img{transform:scale(1.02)}
 .pic span{display:inline-block;margin-top:16px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#28361866;text-underline-offset:6px;transition:color .2s}
 .pic:hover span{color:var(--hot)}
@@ -50,7 +50,7 @@ h1{font-size:clamp(29px,3.5vw,40px);text-wrap:balance;line-height:1.1;letter-spa
 #tower{margin-top:28px}#tower canvas{display:block;width:100%}#tower figcaption{min-height:52px;margin-top:14px;text-align:center;color:var(--ink);opacity:0;transition:opacity .3s}#tower figcaption b{color:var(--hot)}#tower.done figcaption{opacity:1}#tower small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--soft)}
 #browse{margin:8px auto 0;display:flex}#shelf{list-style:none;margin:14px auto 0;padding:14px 16px;max-width:460px;height:440px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}#shelf li{padding:7px 0;font-size:13px;line-height:1.35;text-align:center}#shelf svg,#shelf i{display:block;width:85%;margin:0 auto 3px;box-shadow:0 0 0 1px #1b1b1a44}
 .trio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.8vw,22px);margin-top:32px}.trio figure{grid-row:1/span 2;display:flex;flex-direction:column}.trio .half{grid-row:auto;grid-column:3}.trio figure:last-child{grid-column:4}
-.trio img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px}.trio .half img{aspect-ratio:auto;height:0;flex:1 1 0}.trio figure:first-child img{view-transition-name:grad}
+.trio img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px}.trio .half img{aspect-ratio:auto;height:0;flex:1 1 0}.trio figure:first-child img{}
 figcaption{font-weight:500;font-size:14px;color:var(--soft);margin-top:8px;line-height:1.35}[hidden]{display:none!important}
 ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
 @media(max-width:700px){.home{grid-template-columns:minmax(0,1fr)}.home .pic{order:-1;width:250px;margin:0}.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio figure,.trio .half,.trio figure:last-child{grid-row:auto;grid-column:auto}.trio img,.trio .half img{aspect-ratio:4/5;height:auto;flex:none}.trio figure:first-child{grid-column:1/-1}.trio figure:first-child img{aspect-ratio:1/1;object-position:50% 45%}}
@@ -63,7 +63,7 @@ figcaption{font-weight:500;font-size:14px;color:var(--soft);margin-top:8px;line-
 <p class="lead">I build batteries and study the interfaces inside them!</p>
 <p class="lead">M.S. student in Materials Science and Engineering at UC San Diego. B.S. in Chemical and Biomolecular Engineering from Georgia Tech.</p>
 <div class="acts"><a class="btn" href="Sujin-Kim-CV.pdf" target="_blank" rel="noopener">CV</a><a class="btn" href="https://www.linkedin.com/in/sujin-kim-3a6983380">LinkedIn</a></div></div>
-<button class="pic" id="open" aria-label="About me"><img src="photos/portrait.jpg" alt="Sujin Kim in a graduation gown at Georgia Tech"><span>About me</span></button>
+<button class="pic" id="open" aria-label="About me"><img src="photos/profile.jpg" alt="Portrait of Sujin Kim"><span>About me</span></button>
 </div>
 <div class="about" id="about" hidden>
 <h1 tabindex="-1" style="outline:0">About me</h1>
@@ -161,7 +161,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 <div class="panel" role="tabpanel" id="p-ft" aria-labelledby="t-ft" hidden>
 <h3>Splitting synthetic crude into gasoline, kerosene and diesel</h3>
 <p class="lead">Fischer–Tropsch reactors turn syngas into a mix of hydrocarbons that has to be separated into fuels. In Fall 2025 at Georgia Tech, my team of four modeled that separation in Aspen Plus twice: with a quick shortcut method (DSTWU) and a detailed stage-by-stage one (RADFRAC).</p>
-<p class="mine"><b>My part:</b> built the simulations and methods, and analyzed fuel yield and heat duty.</p>
+<p class="mine"><b>My part:</b> set up the process flowsheet and built the shortcut (DSTWU) simulation of all three columns, which gave the starting values for the detailed model.</p>
 <p class="doc"><a class="btn" href="FT-Separation-Report.pdf" target="_blank" rel="noopener">Read the report</a></p>
 <div class="duo">
 <div class="card"><h3>Three columns, three fuels</h3><p class="soft">Click a column.</p><svg id="train" viewBox="0 0 580 330" role="group" aria-label="Three distillation columns in series"></svg><p id="cut" aria-live="polite"></p></div>
@@ -264,7 +264,7 @@ const shelf=o=>{const l=$('#shelf');if(o&&!l.children.length){l.innerHTML=[...bo
 $('#browse').onclick=()=>shelf($('#shelf').hidden);
 new ResizeObserver(()=>{if(shown&&!$('#tower').hidden)drawTower(9)}).observe($('#tower'));
 
-/* Intro and About me share the graduation photo */
+/* Switch between the intro and About me */
 const view=a=>{if(a&&!ele.src){ele.src='photos/elephant.webp';spines.src='photos/spines.webp'};const go=()=>{if(!a){run++;shown=false;$('#tower').hidden=true}$('#home').hidden=a;$('#about').hidden=!a;track()};
  if($('#about').hidden===!a)return;
  const t=document.startViewTransition&&scrollY<innerHeight?document.startViewTransition(go):go();
