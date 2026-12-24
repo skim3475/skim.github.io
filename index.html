@@ -121,7 +121,7 @@ figcaption{font-weight:500;font-size:14px;color:var(--soft);margin-top:8px;line-
 .tabs button{display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;border:0;border-top:1.5px solid var(--line);background:none;padding:16px 0;font-weight:500;font-size:18px;line-height:1.2;color:var(--soft);transition:color .2s,border-color .2s}
 .tabs span{font-size:14px;font-weight:500;color:var(--soft)}.tabs button:hover{color:var(--ink)}.tabs [aria-selected=true]{color:var(--ink);border-color:var(--hot)}
 .panel>h3{font-size:clamp(21px,2.4vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:600;max-width:21em;margin-bottom:14px;text-wrap:balance}
-.mine{margin-top:14px;font-weight:500;max-width:40em}
+.doc{margin:6px 0 0}.mine{margin-top:14px;font-weight:500;max-width:40em}
 #train{display:block;width:100%;margin-top:14px}#train text{font:700 22px Geist,Arial,sans-serif;fill:var(--ink)}#train path{fill:none;stroke:var(--ink);stroke-width:3}
 #train .col{cursor:pointer;outline:none}#train rect{fill:#fff;stroke:var(--ink);stroke-width:4;transition:fill .2s}#train .col:hover rect{fill:var(--tint)}#train .on rect{fill:var(--hot)}#train .on .t{stroke:#fff}#train .on text{fill:#8f4f17}#train .col:focus-visible rect{stroke:var(--hot);stroke-width:6}
 #cut{margin-top:8px;min-height:84px}
@@ -162,6 +162,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 <h3>Splitting synthetic crude into gasoline, kerosene and diesel</h3>
 <p class="lead">Fischer–Tropsch reactors turn syngas into a mix of hydrocarbons that has to be separated into fuels. In Fall 2025 at Georgia Tech, my team of four modeled that separation in Aspen Plus twice: with a quick shortcut method (DSTWU) and a detailed stage-by-stage one (RADFRAC).</p>
 <p class="mine"><b>My part:</b> built the simulations and methods, and analyzed fuel yield and heat duty.</p>
+<p class="doc"><a class="btn" href="FT-Separation-Report.pdf" target="_blank" rel="noopener">Read the report</a></p>
 <div class="duo">
 <div class="card"><h3>Three columns, three fuels</h3><p class="soft">Click a column.</p><svg id="train" viewBox="0 0 580 330" role="group" aria-label="Three distillation columns in series"></svg><p id="cut" aria-live="polite"></p></div>
 <div class="card"><h3>The detailed model needed 13% more heat</h3><p class="soft">The shortcut gave good starting values, but it underestimated the reboiler duty of every column.</p><div class="cmp" id="heat"></div></div>
@@ -169,6 +170,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 <div class="panel" role="tabpanel" id="p-sil" aria-labelledby="t-sil" hidden>
 <h3>Helping people spot a preventable lung disease</h3>
 <p class="lead">Silicosis comes from breathing in silica dust, often while cutting engineered stone. It is preventable, but it develops slowly and is often diagnosed late. My Chemical Equity team at Georgia Tech worked on awareness and safer practice, supported by a GT CTL Sustainability Grant.</p>
+<p class="doc"><a class="btn" href="Silicosis-Poster.pdf" target="_blank" rel="noopener">View the poster</a></p>
 <div class="trio3"><div class="card"><h4>Studied the problem</h4><p>Looked at silicosis in Georgia and across the United States, and chose to focus on education.</p></div><div class="card"><h4>Drafted a pamphlet</h4><p>Wrote a first version for medical professionals. Versions for manufacturers, employees and consumers are planned.</p></div><div class="card"><h4>Planned a survey</h4><p>Applied for IRB approval to ask foremen at engineered stone companies about safety practices and attitudes.</p></div></div>
 </div>
 <div class="also" id="p-mch"><h3>Also: methylcyclohexane production</h3><p>Process design, Georgia Tech, Jan–May 2025. Modeled toluene hydrogenation in Aspen Plus, including reactor and separation design, heat integration, and process economics.</p></div>
