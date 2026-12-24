@@ -47,7 +47,7 @@ h1{font-size:clamp(29px,3.5vw,40px);text-wrap:balance;line-height:1.1;letter-spa
 .pic:hover span{color:var(--hot)}
 .about h1{margin-bottom:14px}#books{display:inline;padding:0;border:0;background:none;font:inherit;text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:1.5px;text-underline-offset:5px;white-space:nowrap}#books:hover{color:var(--hot)}
 #books svg{width:21px;height:24px;margin:0 1px -8px 3px;overflow:visible;transform-origin:20% 10%;animation:nudge 1.6s ease-in-out infinite}#books path{fill:#fff;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}#books:active svg{transform:scale(.85)}@keyframes nudge{0%,60%,100%{transform:none}70%{transform:translate(-3px,-3px) rotate(-6deg)}80%{transform:scale(.88)}90%{transform:translate(-1px,-1px)}}
-#tower{margin-top:28px}#tower canvas{display:block;width:100%}#tower figcaption{min-height:52px;margin-top:14px;text-align:center;color:var(--ink);opacity:0;transition:opacity .3s}#tower.done figcaption{opacity:1}#tower small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--soft)}
+#tower{margin-top:28px}#tower canvas{display:block;width:100%}#tower figcaption{min-height:52px;margin-top:14px;text-align:center;color:var(--ink);opacity:0;transition:opacity .3s}#tower.done canvas{cursor:pointer}#tower figcaption b{color:var(--hot)}#tower.done figcaption{opacity:1}#tower small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--soft)}
 #browse{margin:8px auto 0;display:flex}#shelf{list-style:none;margin:14px auto 0;padding:14px 16px;max-width:460px;height:440px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}#shelf li{padding:7px 0;font-size:13px;line-height:1.35;text-align:center}#shelf svg,#shelf i{display:block;width:85%;margin:0 auto 3px;box-shadow:0 0 0 1px #1b1b1a44}
 .trio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.8vw,22px);margin-top:32px}.trio figure{grid-row:1/span 2;display:flex;flex-direction:column}.trio .half{grid-row:auto;grid-column:3}.trio figure:last-child{grid-column:4}
 .trio img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px}.trio .half img{aspect-ratio:auto;height:0;flex:1 1 0}.trio figure:first-child img{view-transition-name:grad}
@@ -235,7 +235,16 @@ const books=(()=>{let y=0,q=5;const rn=()=>(q=q*16807%2147483647)/2147483647,C=[
 const TS=4.95,land=i=>{const u=i/(books.length-1);return .28+(TS-.28)*(u+.13*Math.sin(2*Math.PI*u))};
 const ele=new Image;let run=0,shown=false;
 const KF='Geist,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
-function drawTower(t){
+/* The elephant's eye, in units of a 1300-wide photo; c = 0 open, 1 closed */
+function eye(g,c){const lid='#594b40',up=-17+31*c,lo=15-3*c,top=()=>{g.moveTo(-22,3);g.quadraticCurveTo(-3,up,23,-3)};
+ g.save();const s=g.createRadialGradient(0,2,14,0,2,34);s.addColorStop(0,lid);s.addColorStop(1,'#594b4000');g.fillStyle=s;g.beginPath();g.arc(0,2,34,0,7);g.fill();
+ g.save();g.beginPath();g.moveTo(-22,3);g.quadraticCurveTo(-3,-17,23,-3);g.quadraticCurveTo(2,lo,-22,3);g.clip();
+ g.fillStyle='#1d1613';g.fillRect(-30,-30,60,60);const i=g.createRadialGradient(-1,1,2,-1,0,12);i.addColorStop(0,'#7d5530');i.addColorStop(.7,'#4f331c');i.addColorStop(1,'#241509');g.fillStyle=i;g.beginPath();g.arc(-1,-1,12,0,7);g.fill();
+ g.fillStyle='#0d0a09';g.beginPath();g.arc(-1,-1,5.5,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-4.5,-4,2.300,0,7);g.fill();
+ g.fillStyle=lid;g.beginPath();top();g.lineTo(30,-40);g.lineTo(-30,-40);g.fill();g.restore();
+ g.lineCap='round';g.strokeStyle='#1d1613';g.lineWidth=2.600;g.beginPath();top();g.stroke();g.lineWidth=1.200;g.globalAlpha=.6;g.beginPath();g.moveTo(-22,3);g.quadraticCurveTo(2,lo,23,-3);g.moveTo(-20,-6-2*c);g.quadraticCurveTo(-2,-25+9*c,24,-9);g.stroke();
+ g.globalAlpha=.9;g.lineWidth=1.500;g.beginPath();for(const u of [.12,.3,.48,.66]){const x=(1-u)**2*-22+2*u*(1-u)*-3+u*u*23,y=(1-u)**2*3+2*u*(1-u)*up+u*u*-3;g.moveTo(x,y);g.quadraticCurveTo(x-4,y-3+6*c,x-9+4*u,y-6+15*c)}g.stroke();g.restore()}
+function drawTower(t,wk=0){
  const cv=$('#tower canvas'),W=cv.clientWidth,Hh=W>640?470:Math.round(W*.72),q=Math.min(devicePixelRatio||1,2);
  if(cv.width!==Math.round(W*q)||cv.height!==Math.round(Hh*q)){cv.width=Math.round(W*q);cv.height=Math.round(Hh*q);cv.style.height=Hh+'px'}
  const g=cv.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,Hh);g.imageSmoothingQuality='high';const real=spines.complete&&spines.naturalWidth;
@@ -245,6 +254,9 @@ function drawTower(t){
  const full=(TALL*R+44)*far,cx0=W/2,cx1=(W-full)/2+14*far+(W>640?26:18),cx=cx0+(cx1-cx0)*z;
  const cam=Math.max(0,top*sc-Hh*.55)*(1-z);
  const fy=base+cam;
+ /* the wink: lean in to the face, close, open, lean back */
+ const eh=TALL*far,ew=eh*R,lean=ease(wk/.5)*(1-ease((wk-1.6)/.5)),shut=ease((wk-.65)/.16)*(1-ease((wk-1.12)/.2));
+ if(lean){const ex=cx+30*far+ew*.2415,ey=base-eh+eh*.258,Z=1+(W>640?1.9:2.600)*lean;g.translate(ex+(W*.5-ex)*lean,ey+(Hh*.48-ey)*lean);g.scale(Z,Z);g.translate(-ex,-ey)}
  g.strokeStyle='#283618';g.lineWidth=2;g.lineCap='round';if(fy<Hh+4){g.beginPath();g.moveTo(W*.04,fy+1);g.quadraticCurveTo(W*.4,fy+2.4,W*.96,fy+.6);g.stroke()}
  for(let i=0;i<books.length;i++){const b=books[i],p=(t-land(i))/.26+1;if(p<=0)break;const f=p<1?(1-p*p)*Hh*.75:0,h=b.t*sc,w=b.w*sc,y=fy-(b.y+b.t)*sc-f;
   if(y>Hh||y+h<-40)continue;g.save();g.translate(cx+b.x*sc,y+h/2);if(p<1)g.rotate(b.tilt*(1-p));
@@ -260,14 +272,19 @@ function drawTower(t){
   else{g.globalAlpha=.35;g.fillStyle='#1b1b1a';g.fillRect(-w/2,h/2-.5,w,.5)}
   g.restore()}
  const m=ease((t-5.35)/.3);if(m>0){const x=cx-17*far-6,y0=base-TALL*far;g.globalAlpha=m;g.strokeStyle=g.fillStyle='#bc6c25';g.lineWidth=1.600;g.beginPath();g.moveTo(x-4,y0);g.lineTo(x+4,y0+.6);g.moveTo(x,y0);g.lineTo(x-.8,(y0+base)/2);g.lineTo(x+.3,base-1);g.moveTo(x-4,base-1);g.lineTo(x+4,base-1.600);g.stroke();g.font='600 15px Geist,Arial,sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText('3.2 m',Math.max(22,x),y0-10);g.globalAlpha=1}
- const p=(t-5.6)/.5;if(p>0&&ele.complete&&ele.naturalWidth){const u=Math.min(1,p),k=1-(1-u)**3,eh=TALL*far,ew=eh*R,x=cx+30*far+(1-k)*W*.5,hop=Math.abs(Math.sin(u*Math.PI*2))*7*(1-u);g.globalAlpha=Math.min(1,u*3);
-  g.fillStyle='#28361822';g.beginPath();g.ellipse(x+ew*.55,base,ew*.42,5,0,0,7);g.fill();g.drawImage(ele,x,base-eh-hop,ew,eh);g.globalAlpha=1}
+ const p=(t-5.6)/.5;if(p>0&&ele.complete&&ele.naturalWidth){const u=Math.min(1,p),k=1-(1-u)**3,x=cx+30*far+(1-k)*W*.5,hop=Math.abs(Math.sin(u*Math.PI*2))*7*(1-u);g.globalAlpha=Math.min(1,u*3);
+  g.fillStyle='#28361822';g.beginPath();g.ellipse(x+ew*.55,base,ew*.42,5,0,0,7);g.fill();g.drawImage(ele,x,base-eh-hop,ew,eh);g.save();g.translate(x+ew*.2415,base-eh*.742-hop);g.scale(ew/1300,ew/1300);eye(g,shut);
+  if(shut>.5){g.globalAlpha=(shut-.5)*2;g.strokeStyle='#dda15e';g.lineWidth=4;g.lineCap='round';g.beginPath();for(const[a,b,c,d]of[[-40,-20,-58,-30],[-30,-34,-40,-52],[-13,-41,-14,-60]]){g.moveTo(a,b);g.lineTo(c,d)}g.stroke()}
+  g.restore();g.globalAlpha=1}
 }
 const DONE=6.15;
-$('#books').onclick=()=>{const id=++run,f=$('#tower');f.hidden=false;f.classList.remove('done');shown=false;$('#browse').hidden=true;shelf(false);
+let winking=false;
+const wink=()=>{if(winking||!shown)return;winking=true;const id=run;let t0;const go=now=>{t0??=now;const w=(now-t0)/1000;if(id!==run)return winking=false;if(w>=2.1){winking=false;return drawTower(9)}drawTower(9,w);requestAnimationFrame(go)};requestAnimationFrame(go)};
+$('#tower canvas').onclick=wink;
+$('#books').onclick=()=>{const id=++run,f=$('#tower'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;f.hidden=false;f.classList.remove('done');shown=false;$('#browse').hidden=true;shelf(false);
  if(!ele.src){ele.src='photos/elephant.webp';spines.src='photos/spines.webp'}
- const cap=$('#tower figcaption');cap.textContent='';const end=()=>{drawTower(9);shown=true;cap.innerHTML='223 books from 2023 to 2026. Stacked up, they are as tall as an African elephant.<small>Elephant photo: Tim on <a href="https://www.inaturalist.org/observations/258258639">iNaturalist</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, background removed. Book spines: publishers, via <a href="https://www.yes24.com/">Yes24</a></small>';f.classList.add('done');$('#browse').hidden=false};
- drawTower(0);const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;f.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
+ const cap=$('#tower figcaption');cap.textContent='';const end=()=>{drawTower(9);shown=true;cap.innerHTML='I read 223 books from 2023 to 2026. Stack them all up and you get… <b>an African elephant!</b><small>Elephant photo: Tim on <a href="https://www.inaturalist.org/observations/258258639">iNaturalist</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, background removed and eye redrawn. Book spines: publishers, via <a href="https://www.yes24.com/">Yes24</a></small>';f.classList.add('done');$('#browse').hidden=false;if(!calm)setTimeout(()=>id===run&&wink(),350)};
+ drawTower(0);f.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
  if(calm)return Promise.allSettled([ele.decode(),spines.decode()]).then(()=>id===run&&end());
  let t0;const go=now=>{if(id!==run)return;t0??=now;const t=(now-t0)/1000;if(t>=DONE&&(ele.complete||t>10))return end();drawTower(Math.min(t,DONE));requestAnimationFrame(go)};
  /* start once the spines are ready, or after 4 s with plain ones */
