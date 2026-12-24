@@ -74,8 +74,8 @@ figcaption{font-weight:500;font-size:15px;color:var(--soft);margin-top:8px;line-
 #cell{display:block;width:100%;height:auto}#cell text{font:700 28px Geist,Arial,sans-serif}#cell .cap{font-size:25px;font-weight:600;fill:#606c38}
 #cell g{transition:transform .55s cubic-bezier(.3,1.2,.4,1)}.lay{cursor:pointer;outline:none}.lay .box{transition:filter .2s}.lay text{font-size:23px!important}.ink{fill:none;stroke:#283618;stroke-width:2.6;stroke-linejoin:round}.ink.b{opacity:0}.lay.on .ink.a{animation:boil .7s steps(1) infinite}.lay.on .ink.b{animation:boil .7s -.35s steps(1) infinite}@keyframes boil{0%{opacity:1}50%,100%{opacity:0}}
 .lay:hover .box{filter:brightness(1.06)}.lay:focus-visible .box{stroke:#bc6c25;stroke-width:4}
-#info{min-height:176px}#info h3{font-size:28px;margin-bottom:8px}
-#press{gap:12px;min-height:52px;font-size:21px;font-weight:600;color:#a55a1a;text-decoration:none}#press span{border-bottom:2px solid var(--hot);padding-bottom:2px}#press svg{width:34px;height:34px;transition:transform .6s cubic-bezier(.3,1.3,.4,1)}#press:hover svg{transform:rotate(30deg)}#press.tight svg{transform:rotate(180deg)}#press.tight:hover svg{transform:rotate(150deg)}
+#info{min-height:176px}#info h3{font-size:24px;font-weight:500;margin-bottom:8px}
+#press{gap:12px;min-height:52px;font-size:21px;font-weight:600;color:#a55a1a;text-decoration:none}#press svg{width:40px;height:40px;transition:transform .9s cubic-bezier(.45,0,.2,1)}#press:hover svg{transform:rotate(12deg)}#press.tight svg{transform:rotate(300deg)}#press.tight:hover svg{transform:rotate(288deg)}
 .hint{font-size:15px;margin-top:12px}
 .role{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:14px clamp(24px,5vw,64px);padding:32px 0;border-top:2px solid var(--line)}
 .prev{margin-top:clamp(36px,5vw,64px)}.role.first{border-top:0;padding-top:0}.role h3+p{margin-top:6px}.when{color:var(--hot);font-weight:700;margin-top:6px}
@@ -86,17 +86,17 @@ figcaption{font-weight:500;font-size:15px;color:var(--soft);margin-top:8px;line-
 .seg{display:flex;gap:20px}
 .seg button,.steps button{border:0;border-bottom:1.5px solid transparent;background:none;min-height:44px;padding:0;font-weight:500;color:var(--soft);transition:color .2s,border-color .2s}.seg button:hover,.steps button:hover{color:var(--ink)}.seg [aria-pressed=true],.steps [aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
 #chain{display:block;width:100%;margin-top:6px}#chain .ring{cursor:pointer;transition:opacity .4s,transform .5s cubic-bezier(.3,1.3,.4,1)}
-#chain .ring path{fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}#chain .ring:hover path,#chain .hit path{fill:#dda15e}
+#chain .ring{outline:none}#chain .ring path{fill:#fff;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}#chain .ring:focus-visible path{stroke:var(--hot)}#chain .ring:hover path,#chain .hit path{fill:#dda15e}
 #chain text{font:700 13px Geist,Arial,sans-serif;fill:var(--ink);text-anchor:middle}#zn{transition:transform .6s cubic-bezier(.3,1.3,.4,1)}
 .paper{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;border:solid var(--line);border-width:1px 0;padding:22px 0;text-decoration:none;transition:color .2s}
 .paper p{font-size:15px;line-height:1.45}.paper div{flex:1 1 420px}.paper strong{display:block;font-size:17px;line-height:1.35;margin-bottom:4px}.paper p b{font-weight:700;text-decoration:underline;text-underline-offset:3px}.paper>span{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.paper:hover{color:var(--hot)}
 @media(max-width:780px){.cellbox,.role{grid-template-columns:minmax(0,1fr)}#info{min-height:150px}}
-@media(max-width:560px){.lay text{font-size:26px!important}#chain .ring text{display:none}#zn circle{r:25px}#zn text{font-size:19px}}
+@media(max-width:560px){.lay text{font-size:26px!important}#chain .ring text{display:none}#zn path{transform:scale(1.3)}#zn text{font-size:19px}}
 </style>
 <main>
 <section class="band" id="research"><div class="in"><h2>Current Research</h2>
 <div class="cellbox"><svg id="cell" viewBox="0 0 740 500" role="group" aria-label="Pellet cell in its pressure frame, with the layers inside enlarged. Choose a layer to read about it."></svg>
-<div><div id="info" aria-live="polite"></div><button class="btn" id="press"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14.7 8.5v17L20 37 5.3 28.5V11.5z" fill="#bc6c25"/><path d="M20 12l7 4v8l-7 4-7-4v-8z" fill="#fff"/></svg><span></span></button><p class="hint soft">Click a layer. Simplified and not to scale.</p></div></div>
+<div><div id="info" aria-live="polite"></div><button class="btn" id="press"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.6" fill="#1b1b1a"/><circle cx="20" cy="20" r="18" fill="none" stroke="#1b1b1a" stroke-width="2.4" stroke-dasharray="1.6 1.227"/><circle cx="20" cy="20" r="14.6" fill="#383836" stroke="#5a5a57" stroke-width=".8"/><path d="M20 10.500l8.200 4.750v9.500L20 29.500l-8.200-4.750v-9.500z" fill="#0b0b0b" stroke="#80807c" stroke-width="1" stroke-linejoin="round"/><path d="M20 13.500l5.600 3.250v6.500L20 26.500l-5.600-3.250v-6.500z" fill="#1d1d1c"/></svg><span></span></button><p class="hint soft">Click a layer. Simplified and not to scale.</p></div></div>
 
 <article class="role" id="r-chen"><div><h3>Zheng Chen Lab, UC San Diego</h3><p class="soft">Master’s student researcher<br>Advisor: Prof. Zheng Chen</p><p class="when">Sep 2026–Present</p></div>
 <ul><li>Study Bi-coated Li metal anodes to improve anode–solid electrolyte interfacial stability in Li–S batteries.</li><li>Synthesized Bi–Li alloys and fabricated pellet cells using Bi-coated Li metal anodes.</li><li>Evaluated interfacial resistance of fabricated pellet and pouch cells using electrochemical impedance spectroscopy (EIS).</li><li>Characterized the surface morphology of Bi coatings on Cu substrates using SEM.</li></ul></article>
@@ -257,12 +257,15 @@ $('#press').onclick=()=>{tight=!tight;place()};tight=false;pick(2);
 
 /* Polypyrrole chain */
 const W=58;
-$('#chain').innerHTML=[...Array(9)].map((_,i)=>{const u=i%2;return`<g class="ring" data-i="${i}" role="button" tabindex="0" aria-label="Ring ${i+1}"><path d="${u?'M-18 10L-25-12L0-30L25-12L18 10z':'M-18-10L-25 12L0 30L25 12L18-10z'}"/><text y="${u?-5:15}">NH</text></g>`}).join('')+
-`<g id="bonds"></g><g id="zn"><circle r="19" fill="#bc6c25"/><text y="5" style="fill:#fff">Zn</text></g>`;
+const pen=(pts,k)=>'M'+pts.flatMap(([x,y],i)=>{const[a,b]=pts[(i+1)%pts.length];return[[x+jit(k*.6),y+jit(k*.6)],[(x+a)/2+jit(k),(y+b)/2+jit(k)]]}).map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'z';
+const blob=(R,m)=>{const p=[...Array(m)].map((_,i)=>{const a=i/m*2*Math.PI,q=R+jit(1.5);return[q*Math.cos(a),q*Math.sin(a)]}),h=i=>{const a=p[i%m],b=p[(i+1)%m];return((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1)};return'M'+h(m-1)+p.map((q,i)=>`Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${h(i)}`).join('')+'z'};
+const bend=[...Array(8)].map(()=>[jit(3.4),jit(3.4)]);
+$('#chain').innerHTML=[...Array(9)].map((_,i)=>{const u=i%2;return`<g class="ring" data-i="${i}" role="button" tabindex="0" aria-label="Ring ${i+1}"><path d="${pen([[-18,10],[-25,-12],[0,-30],[25,-12],[18,10]].map(([x,y])=>[x,u?y:-y]),2.8)}"/><text y="${u?-5:15}">NH</text></g>`}).join('')+
+`<g id="bonds"></g><g id="zn"><path d="${blob(19,9)}" fill="#bc6c25" stroke="${K}" stroke-width="2.6"/><text y="5" style="fill:#fff">Zn</text></g>`;
 let n=6,at=2;
 const chain=()=>{const x0=280-(n-1)*W/2;
  $$('.ring').forEach(e=>{const i=+e.dataset.i,on=i<n;e.style.transform=`translate(${on?x0+i*W:280+(i-4)*W}px,${i%2?98:112}px) scale(${on?1:.3})`;e.style.opacity=on?1:0;e.style.pointerEvents=on?'':'none';e.setAttribute('tabindex',on?0:-1);e.setAttribute('aria-hidden',!on);e.classList.toggle('hit',i===at)});
- $('#bonds').innerHTML=[...Array(n-1)].map((_,i)=>{const x=x0+i*W,d=i%2;return`<path d="M${x+25} ${d?86:124}L${x+W-25} ${d?124:86}" stroke="${K}" stroke-width="3"/>`}).join('');
+ $('#bonds').innerHTML=[...Array(n-1)].map((_,i)=>{const x=x0+i*W,d=i%2;return`<path d="M${x+25} ${d?86:124}L${x+W/2+bend[i][0]} ${105+bend[i][1]}L${x+W-25} ${d?124:86}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="${K}" stroke-width="2.6"/>`}).join('');
  $('#zn').style.transform=`translate(${x0+at*W}px,${at%2?40:66}px)`;
  $$('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n))};
 $$('.ring').forEach(e=>keys(e,()=>{at=+e.dataset.i;chain()}));
