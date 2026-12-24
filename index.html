@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sujin Kim</title>
+<meta name="description" content="Sujin Kim, M.S. student in Materials Science and Engineering at UC San Diego. I build batteries and study the interfaces inside them.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+/* White page. Ink #283618, one accent #bc6c25, one tint #fefae0, #606c38 for secondary text */
+:root{color-scheme:light;--ink:#283618;--soft:#606c38;--hot:#bc6c25;--tint:#fefae0;--line:#28361826}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,6.5vw,92px) max(5vw,18px)}.in{max-width:1080px;margin:auto}
+h1,h2,h3,p,ul,figure{margin:0}
+h2{font-size:clamp(34px,4.6vw,50px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin-bottom:clamp(26px,3.6vw,44px)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.01em;font-weight:700}
+a{color:inherit;text-underline-offset:4px}ul{padding-left:1.1em}li+li{margin-top:8px}li::marker{color:var(--hot)}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-weight:700;text-decoration:none;transition:background .2s,color .2s,transform .12s}
+.btn.full,.btn:hover{background:var(--ink);color:#fff}.btn:active{transform:scale(.96)}.soft{color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.swap{animation:swap .35s}@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#fff;padding:0 max(5vw,18px)}
+nav .in{display:flex;align-items:center;gap:12px;height:72px}
+nav b{flex:none;font-weight:800;font-size:20px;letter-spacing:-.02em}nav b a{text-decoration:none}
+#links{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+#links a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 13px;font-weight:700;font-size:16px;text-decoration:none}
+#links a span{background:linear-gradient(var(--hot),var(--hot)) 0 100%/0 3px no-repeat;padding:3px 0;transition:background-size .3s}
+#links a:hover span,#links .on span{background-size:100% 3px}
+@media(max-width:560px){nav b{display:none}#links{margin:0 -10px}#links a{padding:0 9px;font-size:15px}nav .in{height:60px}}
+.hero{padding-top:clamp(16px,2.5vw,36px)}
+.home{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+h1{font-size:clamp(36px,4.9vw,58px);text-wrap:balance;line-height:1.04;letter-spacing:-.035em;font-weight:800;margin-bottom:22px}
+.lead{font-size:19px;max-width:32em}
+.pic{display:block;width:min(100%,380px);margin:auto;padding:0;border:0;background:none;position:relative;border-radius:50%}
+.pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;view-transition-name:grad;transition:transform .4s}
+.pic:hover img{transform:scale(1.02)}
+.pic span{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px 16px;font-weight:700;white-space:nowrap;transition:background .2s,color .2s}
+.pic:hover span{background:var(--ink);color:#fff}
+.about h1{margin-bottom:14px}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,22px);margin-top:32px}
+.trio img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}.trio figure:first-child img{object-position:50% 92%;view-transition-name:grad}
+figcaption{font-weight:700;margin-top:10px;line-height:1.35}[hidden]{display:none!important}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
+@media(max-width:700px){.home{grid-template-columns:minmax(0,1fr)}.home .pic{order:-1;width:250px;margin:0}.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio figure:first-child{grid-column:1/-1}.trio figure:first-child img{aspect-ratio:1/1;object-position:50% 45%}}
+</style>
+<nav aria-label="Sections"><div class="in"><b><a href="#top" data-home>Sujin Kim</a></b><div id="links"><a href="#top" data-about><span>About</span></a><a href="#research"><span>Research</span></a><a href="#project"><span>Projects</span></a><a href="#skills"><span>Skills</span></a><a href="#contact"><span>Contact</span></a></div></div></nav>
+
+<header class="band hero"><div class="in">
+<div class="home" id="home">
+<div><h1>Hi, I’m Sujin Kim.<br>I build batteries and study the interfaces inside them.</h1>
+<p class="lead">M.S. student in Materials Science and Engineering at UC San Diego. B.S. in Chemical and Biomolecular Engineering from Georgia Tech.</p>
+<div class="acts"><a class="btn full" href="#research">See my research</a><a class="btn" href="https://www.linkedin.com/in/sujin-kim-3a6983380">LinkedIn</a></div></div>
+<button class="pic" id="open" aria-label="About me"><img src="photos/portrait.jpg" alt="Sujin Kim in a graduation gown at Georgia Tech"><span>About me</span></button>
+</div>
+<div class="about" id="about" hidden>
+<h1 tabindex="-1" style="outline:0">About me</h1>
+<p class="lead">I studied chemical and biomolecular engineering at Georgia Tech, then moved to San Diego to work on batteries. Away from the lab, I play tennis and go to the gym.</p>
+<div class="trio"><figure><img src="photos/graduation.jpg" alt="Sujin Kim in a graduation gown at Georgia Tech"><figcaption>Graduation, Georgia Tech</figcaption></figure><figure><img src="photos/tennis.jpg" alt="A pink tennis racket and two balls on a blue court"><figcaption>Tennis</figcaption></figure><figure><img src="photos/gym.jpg" alt="Mirror photo in a cap and T-shirt with a shaker bottle"><figcaption>Gym</figcaption></figure></div>
+<div class="acts"><button class="btn" id="back">Back to intro</button></div>
+</div>
+</div></header>
+
+<style>
+.cellbox{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
+#cell{display:block;width:100%;height:auto}#cell text{font:700 28px Archivo,Arial,sans-serif}#cell .cap{font-size:25px;font-weight:600;fill:#606c38}
+#cell g{transition:transform .55s cubic-bezier(.3,1.2,.4,1)}.lay{cursor:pointer;outline:none}.lay .box{transition:stroke-width .2s}
+.lay.on .box{stroke:#bc6c25;stroke-width:7}.lay:hover .box,.lay:focus-visible .box{stroke-width:6}
+#info{min-height:176px}#info h3{font-size:28px;margin-bottom:8px}
+.hint{font-size:15px;margin-top:12px}
+.role{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:14px clamp(24px,5vw,64px);padding:32px 0;border-top:2px solid var(--line)}
+.prev{margin-top:clamp(36px,5vw,64px)}.role.first{border-top:0;padding-top:0}.role h3+p{margin-top:6px}.when{color:var(--hot);font-weight:700;margin-top:6px}
+.lit{animation:lit 1.8s}@keyframes lit{0%,55%{background:var(--tint);box-shadow:0 0 0 14px var(--tint)}}
+.lab{background:var(--tint);border-radius:14px;padding:20px;margin-top:24px}
+.lab .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.seg{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;min-height:44px;padding:0 15px;font-weight:700;transition:background .25s,color .25s}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#chain{display:block;width:100%;margin-top:6px}#chain .ring{cursor:pointer;transition:opacity .4s,transform .5s cubic-bezier(.3,1.3,.4,1)}
+#chain .ring path{fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}#chain .ring:hover path,#chain .hit path{fill:#dda15e}
+#chain text{font:700 13px Archivo,Arial,sans-serif;fill:var(--ink);text-anchor:middle}#zn{transition:transform .6s cubic-bezier(.3,1.3,.4,1)}
+.paper{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;border:2px solid var(--ink);border-radius:12px;padding:18px 22px;text-decoration:none;transition:background .2s,color .2s}
+.paper p{font-size:15px;line-height:1.45}.paper div{flex:1 1 420px}.paper strong{display:block;font-size:17px;line-height:1.35;margin-bottom:4px}.paper p b{font-weight:800;text-decoration:underline;text-underline-offset:3px}.paper>span{font-weight:700;text-decoration:underline;text-underline-offset:4px}.paper:hover{background:var(--ink);color:#fff}
+@media(max-width:780px){.cellbox,.role{grid-template-columns:minmax(0,1fr)}#info{min-height:150px}}
+@media(max-width:560px){#chain .ring text{display:none}#zn circle{r:25px}#zn text{font-size:19px}}
+</style>
+<main>
+<section class="band" id="research"><div class="in"><h2>Current Research</h2>
+<div class="cellbox"><svg id="cell" viewBox="0 0 740 500" role="group" aria-label="Pellet cell in its pressure frame, with the layers inside enlarged. Choose a layer to read about it."></svg>
+<div><div id="info" aria-live="polite"></div><button class="btn" id="press">Tighten the bolts</button><p class="hint soft">Click a layer. Simplified and not to scale.</p></div></div>
+
+<article class="role" id="r-chen"><div><h3>Zheng Chen Lab, UC San Diego</h3><p class="soft">Master’s student researcher<br>Advisor: Prof. Zheng Chen</p><p class="when">Sep 2026–Present</p></div>
+<ul><li>Study Bi-coated Li metal anodes to improve anode–solid electrolyte interfacial stability in Li–S batteries.</li><li>Synthesized Bi–Li alloys and fabricated pellet cells using Bi-coated Li metal anodes.</li><li>Evaluated interfacial resistance of fabricated pellet and pouch cells using electrochemical impedance spectroscopy (EIS).</li><li>Characterized the surface morphology of Bi coatings on Cu substrates using SEM.</li></ul></article>
+<h2 class="prev">Previous Research</h2>
+<article class="role first" id="r-jang"><div><h3>Computational NanoBio Technology Lab, Georgia Tech</h3><p class="soft">Undergraduate research assistant<br>Advisor: Prof. Seung Soon Jang</p><p class="when">Jan 2024–Dec 2025</p></div>
+<div><ul><li>Used density functional theory (DFT) to evaluate zinc adsorption on polypyrrole coatings for Zn-ion battery anodes, comparing binding sites, doping motifs, and 3-, 6-, and 9-mer chains.</li><li>Compared polypyrrole and polythiophene using computed binding energies and molecular structures to assess candidate protective layers.</li><li>Built molecular models of cathode binder materials and prepared electrolyte configurations for molecular dynamics simulations of Zn-ion interfaces.</li></ul>
+<div class="lab"><div class="top"><h3>Zinc on a polypyrrole chain</h3><div class="seg" id="seg" role="group" aria-label="Chain length"><button data-n="3">3-mer</button><button data-n="6">6-mer</button><button data-n="9">9-mer</button></div></div>
+<svg id="chain" viewBox="0 0 560 170" role="group" aria-label="Polypyrrole chain with one zinc atom"></svg>
+<p class="soft" style="font-size:15px">Click a ring to move the zinc. This is a sketch of the setup, not a calculated structure.</p></div></div></article>
+<article class="role" id="r-vogel"><div><h3>2D Heterostructure Synthesis, Georgia Tech</h3><p class="soft">Undergraduate research assistant<br>Advisor: Prof. Eric Vogel</p><p class="when">Aug–Dec 2025</p></div>
+<ul><li>Synthesized indium selenide thin films by molecular beam epitaxy (MBE) and evaluated surface morphology with atomic force microscopy (AFM) across growth parameters.</li></ul></article>
+<a class="paper" id="publication" href="https://doi.org/10.1021/acsaem.5c02350"><div><strong>Zinc-Doped Polypyrrole as a Functional Protective Layer for Zinc Anodes of Zn-Ion Batteries: A Density Functional Theory Approach</strong><p>Baek, J.; Choi, J. I.; <b>Kim, S.</b>; Kim, S.; An, G.-H.; Jang, S. S. <i>ACS Appl. Energy Mater.</i> 2025, 8 (20), 15376–15386</p></div><span>Read the paper</span></a>
+</div></section>
+
+<style>
+.proj{background:var(--tint)}.proj h2{margin-bottom:26px}.proj .lead{max-width:40em}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:40px}
+.tabs button{display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:left;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:16px 18px;font-weight:700;font-size:19px;line-height:1.2;transition:background .2s,color .2s,transform .12s}
+.tabs span{font-size:15px;font-weight:500;color:var(--soft)}.tabs button:active{transform:scale(.98)}.tabs [aria-selected=true]{background:var(--ink);color:#fff}.tabs [aria-selected=true] span{color:#fff}
+.panel>h3{font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:800;max-width:21em;margin-bottom:14px;text-wrap:balance}
+.mine{margin-top:14px;font-weight:700;max-width:40em}
+#train{display:block;width:100%;margin-top:14px}#train text{font:700 22px Archivo,Arial,sans-serif;fill:var(--ink)}#train path{fill:none;stroke:var(--ink);stroke-width:3}
+#train .col{cursor:pointer;outline:none}#train rect{fill:#fff;stroke:var(--ink);stroke-width:4;transition:fill .2s}#train .col:hover rect{fill:var(--tint)}#train .on rect{fill:var(--hot)}#train .on .t{stroke:#fff}#train .on text{fill:#8f4f17}#train .col:focus-visible rect{stroke:var(--hot);stroke-width:6}
+#cut{margin-top:8px;min-height:84px}
+.trio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:28px}.trio3 .card h4{margin:0 0 8px;font-size:20px;line-height:1.2}
+.award{display:inline-block;background:var(--hot);color:#fff;font-weight:700;padding:8px 14px;border-radius:8px;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.steps button{border:0;background:#fff;min-height:58px;padding:8px 10px;font-weight:700;position:relative;transition:background .2s,color .2s}.steps button+button{border-left:2px solid var(--ink)}
+.steps [aria-pressed=true]{background:var(--ink);color:#fff}
+#step{font-size:20px;line-height:1.45;min-height:88px;margin-top:18px;max-width:42em}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px);margin-top:26px}
+.card{background:#fff;border-radius:14px;padding:clamp(18px,2.6vw,28px)}.card>p{margin-top:6px}
+.read{display:flex;flex-wrap:wrap;gap:4px 28px;margin:18px 0 4px}.read b{display:block;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#mw{display:block;width:100%;height:190px}#mw text{font:600 14px Archivo,Arial,sans-serif;fill:#606c38}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor:pointer}
+.cmp{margin-top:20px;display:grid;gap:18px}.cmp h4{margin:0 0 5px;font-size:16px;font-weight:700}
+.bar.w{grid-template-columns:78px minmax(0,1fr) 78px}.bar{display:grid;grid-template-columns:86px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:15px;line-height:1.7}.bar i{display:block;height:14px;border-radius:3px;background:var(--ink)}.bar.c i{background:#dda15e}.bar b{text-align:right}
+.also{margin-top:36px;padding-top:26px;border-top:2px solid var(--line)}.also h3{margin-bottom:6px}
+@media(max-width:780px){.trio3{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:30px}.tabs button{padding:12px 16px;font-size:18px;gap:2px}.duo{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps button{min-height:46px}.steps button+button{border-left:0;border-top:2px solid var(--ink)}#step{min-height:120px;font-size:18px}}
+</style>
+<section class="band proj" id="project"><div class="in"><h2>Projects</h2>
+<div class="tabs" role="tablist" aria-label="Projects"><button role="tab" id="t-pba" aria-controls="p-pba">Polyester plant design<span>Capstone, 2025</span></button><button role="tab" id="t-ft" aria-controls="p-ft">Synthetic fuel separation<span>Process simulation, 2025</span></button><button role="tab" id="t-sil" aria-controls="p-sil">Silicosis awareness<span>Chemical Equity team</span></button></div>
+<div class="panel" role="tabpanel" id="p-pba" aria-labelledby="t-pba">
+<h3>Designing a plant for 3,000 tonnes of polyester a year</h3>
+<p class="lead">For our capstone at Georgia Tech (May–Aug 2025), my team of five designed and costed two ways to make polybutylene adipate, an ingredient in the flexible plastics used for adhesives and electronics.</p>
+<span class="award">ChBE 4520 Most Creative Design Award</span>
+<div class="steps" id="steps" role="group" aria-label="Steps in the batch process"></div><p id="step" aria-live="polite"></p>
+<div class="duo">
+<div class="card"><h3>Run the batch reactor</h3><p class="soft">The longer it runs, the longer the polymer chains. I modeled the reaction in Python, then cross-checked it in MATLAB.</p>
+<div class="read"><div><b id="mn"></b>g/mol</div><div><b id="hr"></b>hours</div></div>
+<svg id="mw" role="img" aria-label="Molecular weight rises from about 200 to 2,000 grams per mole over 6.3 hours"></svg>
+<input type="range" id="time" min="0" max="6.25" step="0.05" value="2" aria-label="Batch time in hours">
+<p class="soft" style="font-size:15px" id="prod"></p></div>
+<div class="card"><h3>Batch or continuous?</h3><p class="soft">We recommended batch. It costs more to build, but it is proven at full scale.</p><div class="cmp" id="cmp"></div></div>
+</div>
+</div>
+<div class="panel" role="tabpanel" id="p-ft" aria-labelledby="t-ft" hidden>
+<h3>Splitting synthetic crude into gasoline, kerosene and diesel</h3>
+<p class="lead">Fischer–Tropsch reactors turn syngas into a mix of hydrocarbons that has to be separated into fuels. In Fall 2025 at Georgia Tech, my team of four modeled that separation in Aspen Plus twice: with a quick shortcut method (DSTWU) and a detailed stage-by-stage one (RADFRAC).</p>
+<p class="mine">My part: built the simulations and methods, and analyzed fuel yield and heat duty.</p>
+<div class="duo">
+<div class="card"><h3>Three columns, three fuels</h3><p class="soft">Click a column.</p><svg id="train" viewBox="0 0 580 330" role="group" aria-label="Three distillation columns in series"></svg><p id="cut" aria-live="polite"></p></div>
+<div class="card"><h3>The detailed model needed 13% more heat</h3><p class="soft">The shortcut gave good starting values, but it underestimated the reboiler duty of every column.</p><div class="cmp" id="heat"></div></div>
+</div></div>
+<div class="panel" role="tabpanel" id="p-sil" aria-labelledby="t-sil" hidden>
+<h3>Helping people spot a preventable lung disease</h3>
+<p class="lead">Silicosis comes from breathing in silica dust, often while cutting engineered stone. It is preventable, but it develops slowly and is often diagnosed late. My Chemical Equity team at Georgia Tech worked on awareness and safer practice, supported by a GT CTL Sustainability Grant.</p>
+<div class="trio3"><div class="card"><h4>Studied the problem</h4><p>Looked at silicosis in Georgia and across the United States, and chose to focus on education.</p></div><div class="card"><h4>Drafted a pamphlet</h4><p>Wrote a first version for medical professionals. Versions for manufacturers, employees and consumers are planned.</p></div><div class="card"><h4>Planned a survey</h4><p>Applied for IRB approval to ask foremen at engineered stone companies about safety practices and attitudes.</p></div></div>
+</div>
+<div class="also" id="p-mch"><h3>Also: methylcyclohexane production</h3><p>Process design, Georgia Tech, Jan–May 2025. Modeled toluene hydrogenation in Aspen Plus, including reactor and separation design, heat integration, and process economics.</p></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(28px,5vw,60px);align-items:start}
+.sk h2{margin-bottom:12px}.grp{margin-top:24px}.grp h3{font-size:18px;margin-bottom:10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips>*{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:8px;font-size:16px;border:2px solid var(--line);text-align:left;line-height:1.25}
+.chips button{background:#fff;border-color:var(--ink);font-weight:700;transition:background .2s,color .2s,transform .12s}.chips button:hover{background:var(--tint)}.chips button:active{transform:scale(.95)}.chips [aria-pressed=true],.chips [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+#proof{position:sticky;top:92px;background:var(--tint);border-radius:14px;padding:26px;min-height:260px}#proof h3{font-size:28px;margin-bottom:10px}#proof .ev+.ev{margin-top:22px;padding-top:20px;border-top:2px solid var(--line)}#proof .at{color:#8f4f17;font-weight:700;margin:12px 0 18px}
+@media(max-width:780px){.sk{grid-template-columns:minmax(0,1fr)}#proof{top:auto;bottom:10px;min-height:0;padding:16px 18px;border:2px solid var(--ink)}#proof h3{font-size:20px;margin-bottom:4px}#proof p{font-size:15px;line-height:1.4}#proof .at{margin:4px 0 10px}#proof .ev+.ev{margin-top:12px;padding-top:12px}}
+.edu{padding-top:0}.edu article{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px clamp(28px,5vw,60px);align-items:center}.edu article+article{margin-top:28px}
+.edu img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover}.edu h3{font-size:26px;margin-bottom:4px}.edu small{display:block;font-size:13px;margin-top:6px;color:var(--soft)}
+@media(max-width:700px){.edu article{grid-template-columns:minmax(0,1fr)}.edu article+article{margin-top:40px}}
+footer{background:var(--ink);color:#fff;padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}footer h2{font-size:22px;margin:0}.mail{font-weight:700;font-size:18px;margin-right:auto}
+footer .acts{margin:0}footer .btn{border-color:#fff;background:none;min-height:44px;font-size:16px}footer .btn:hover{background:#fff;color:var(--ink)}
+</style>
+<section class="band" id="skills"><div class="in sk"><div><h2>Skills</h2><p>Click a bold skill to see where I used it.</p><div id="groups"></div></div><aside id="proof" aria-live="polite"></aside></div></section>
+
+<section class="band edu" id="education"><div class="in"><h2>Education</h2>
+<article><div><h3>UC San Diego</h3><p>M.S. in Materials Science and Engineering</p><p class="when">Sep 2026–Present</p></div><img src="photos/ucsd.jpg" alt="Geisel Library at UC San Diego under a clear blue sky" loading="lazy"></article>
+<article><div><h3>Georgia Institute of Technology</h3><p>B.S. in Chemical and Biomolecular Engineering<br>Minor in Materials Science and Engineering</p><p class="when">Dec 2025</p></div><div><img src="photos/georgia-tech.jpg" alt="Tech Tower at Georgia Tech against a blue sky" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Tech_Tower-7.jpg">Mistercontributer</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a>, cropped</small></div></article>
+</div></section>
+</main>
+<footer id="contact"><div class="in"><h2>Contact</h2><a class="mail" href="mailto:suk086@ucsd.edu">suk086@ucsd.edu</a>
+<div class="acts"><button class="btn" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/sujin-kim-3a6983380">LinkedIn</a></div></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const swap=(el,html)=>{el.innerHTML=html;el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')};
+const keys=(el,f)=>{el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})};
+
+/* Intro and About me share the graduation photo */
+const view=a=>{const go=()=>{$('#home').hidden=a;$('#about').hidden=!a;track()};
+ if($('#about').hidden===!a)return;
+ const t=document.startViewTransition&&scrollY<innerHeight?document.startViewTransition(go):go();
+ Promise.resolve(t?.updateCallbackDone).then(()=>(a?$('#about h1'):$('#open')).focus({preventScroll:true}))};
+$('#open').onclick=()=>{view(true);scrollTo({top:0})};$('#back').onclick=()=>{view(false);scrollTo({top:0})};
+$('[data-about]').onclick=e=>{e.preventDefault();view(true);scrollTo({top:0})};$('[data-home]').onclick=e=>{e.preventDefault();view(false);scrollTo({top:0})};
+
+/* Pellet cell: frame on the left, enlarged layers on the right */
+const K='#283618';
+const L=[
+ {n:'Cathode',h:84,f:K,c:'#fff',d:'At Georgia Tech, I built molecular models of cathode binder materials for simulations of Zn-ion interfaces.'},
+ {n:'Solid electrolyte',h:120,f:'#fefae0',c:K,d:'I handle sulfide solid electrolytes, assemble pellet and pouch cells, and measure interfacial resistance with impedance spectroscopy.'},
+ {n:'Bi coating',h:46,f:'#bc6c25',c:'#fff',d:'My current focus. I study whether a bismuth coating can make the anode–electrolyte interface more stable, and image coatings with SEM.'},
+ {n:'Li metal anode',h:84,f:'#fff',c:K,d:'I synthesize Bi–Li alloys and build pellet cells with Bi-coated lithium metal anodes for Li–S batteries.'}];
+let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+const grain=i=>i===0?[...Array(32)].map(()=>`<circle cx="${165+rnd()*187}" cy="${8+rnd()*68}" r="${2+rnd()*4}" fill="#606c38"/>`).join(''):
+'';
+/* The cell is a strip of rendered frames: loose at 0, tight at N-1 */
+const N=8;
+$('#cell').innerHTML=`<defs><linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#283618" stop-opacity=".16"/></linearGradient></defs>
+<svg x="0" y="0" width="310" height="460" viewBox="0 0 620 920"><image id="film" href="photos/cell-frames.webp" width="${620*8}" height="920"/></svg>
+<path id="zoom" fill="none" stroke="#606c38" stroke-width="2" stroke-dasharray="6 6"/>
+<text class="cap" x="155" y="492" text-anchor="middle">Pellet cell</text><text class="cap" x="542" y="492" text-anchor="middle">Inside, enlarged</text>`+
+L.map((l,i)=>`<g class="lay" data-i="${i}" role="button" tabindex="0" aria-label="${l.n}"><rect class="box" width="360" height="${l.h}" rx="2" fill="${l.f}" stroke="${K}" stroke-width="3"/>${grain(i)}<rect width="360" height="${l.h}" fill="url(#shine)" pointer-events="none"/><text x="22" y="${l.h/2+10}" fill="${l.c}">${l.n}</text></g>`).join('');
+let sel=2,tight=true,fr=0,tick;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const film=()=>{clearInterval(tick);const end=tight?N-1:0,set=()=>$('#film').setAttribute('x',-620*fr);
+ if(still.matches){fr=end;return set()}
+ tick=setInterval(()=>{if(fr===end)return clearInterval(tick);fr+=Math.sign(end-fr);set()},65)};
+const place=()=>{const gap=tight?0:17;let y=tight?82:56;const y0=y;
+ $$('.lay').forEach((e,i)=>{e.style.transform=`translate(${i===sel?374:360}px,${y}px)`;y+=L[i].h+gap;e.classList.toggle('on',i===sel);e.setAttribute('aria-pressed',i===sel)});
+ $('#zoom').setAttribute('d',`M180 293L352 ${y0}M180 327L352 ${y-gap}`);film();
+ $('#press').textContent=tight?'Loosen the bolts':'Tighten the bolts'};
+const pick=i=>{sel=i;place();swap($('#info'),`<h3>${L[i].n}</h3><p>${L[i].d}</p>`)};
+$$('.lay').forEach(e=>keys(e,()=>{tight=false;pick(+e.dataset.i)}));
+$('#press').onclick=()=>{tight=!tight;place()};tight=false;pick(2);
+
+/* Polypyrrole chain */
+const W=58;
+$('#chain').innerHTML=[...Array(9)].map((_,i)=>{const u=i%2;return`<g class="ring" data-i="${i}" role="button" tabindex="0" aria-label="Ring ${i+1}"><path d="${u?'M-18 10L-25-12L0-30L25-12L18 10z':'M-18-10L-25 12L0 30L25 12L18-10z'}"/><text y="${u?-5:15}">NH</text></g>`}).join('')+
+`<g id="bonds"></g><g id="zn"><circle r="19" fill="#bc6c25"/><text y="5" style="fill:#fff">Zn</text></g>`;
+let n=6,at=2;
+const chain=()=>{const x0=280-(n-1)*W/2;
+ $$('.ring').forEach(e=>{const i=+e.dataset.i,on=i<n;e.style.transform=`translate(${on?x0+i*W:280+(i-4)*W}px,${i%2?98:112}px) scale(${on?1:.3})`;e.style.opacity=on?1:0;e.style.pointerEvents=on?'':'none';e.setAttribute('tabindex',on?0:-1);e.setAttribute('aria-hidden',!on);e.classList.toggle('hit',i===at)});
+ $('#bonds').innerHTML=[...Array(n-1)].map((_,i)=>{const x=x0+i*W,d=i%2;return`<path d="M${x+25} ${d?86:124}L${x+W-25} ${d?124:86}" stroke="${K}" stroke-width="3"/>`}).join('');
+ $('#zn').style.transform=`translate(${x0+at*W}px,${at%2?40:66}px)`;
+ $$('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n))};
+$$('.ring').forEach(e=>keys(e,()=>{at=+e.dataset.i;chain()}));
+$$('#seg button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;at=Math.min(at,n-1);chain()});chain();
+
+/* Capstone: figures from the team's phase 3 report */
+const T=[['Preheat','Polymer leaving at 225 °C warms the incoming butanediol to 155 °C. Reusing heat and redesigning the compressor cut utility costs by 23%.'],
+['React','Adipic acid and butanediol react at up to 225 °C under vacuum. Batch time sets the chain length: about 2 hours for the short product and 6.3 for the long one.'],
+['Separate','The polymer drains off as a liquid while water, leftover feed and by-products leave as vapor.'],
+['Recycle','Leftover adipic acid and butanediol go back to the reactor, saving about $135,000 of feedstock a year.'],
+['Clean water','Distillation brings the wastewater down to 177 ppm chemical oxygen demand, under the 300 ppm limit.']];
+$('#steps').innerHTML=T.map(t=>`<button>${t[0]}</button>`).join('');
+const stp=i=>{$$('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));swap($('#step'),T[i][1])};
+$$('#steps button').forEach((b,i)=>b.onclick=()=>stp(i));stp(1);
+
+/* Molecular weight every 0.25 h, read off Figure 2 of the report */
+const M=[206,257,324,403,495,602,722,852,986,1118,1252,1376,1487,1586,1672,1745,1804,1852,1887,1920,1944,1961,1976,1987,1994,2000];
+const mnAt=t=>{const k=Math.min(t/.25,24.999),i=Math.floor(k);return M[i]+(M[i+1]-M[i])*(k-i)};
+const mw=$('#mw'),tm=$('#time');
+const draw=()=>{const w=mw.clientWidth||400,h=190,X=t=>44+t/6.25*(w-60),Y=v=>h-26-v/2150*(h-40),t=+tm.value,v=mnAt(t);
+ const line=e=>{let d='';for(let x=0;x<=e+1e-6;x+=.05)d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(mnAt(x)).toFixed(1);return d};
+ mw.innerHTML=[1000,2000].map(g=>`<path d="M44 ${Y(g)}H${w-16}" stroke="#28361833" stroke-width="2"/><text x="0" y="${Y(g)+5}">${g.toLocaleString('en-US')}</text>`).join('')+[0,2,4,6].map(g=>`<text x="${X(g)}" y="${h-4}" text-anchor="middle">${g} h</text>`).join('')+
+ `<path d="${line(6.25)}" fill="none" stroke="#28361855" stroke-width="3"/><path d="${line(t)}" fill="none" stroke="#bc6c25" stroke-width="5" stroke-linecap="round"/><circle cx="${X(t)}" cy="${Y(v)}" r="8" fill="#bc6c25" stroke="#fff" stroke-width="3"/>`;
+ $('#mn').textContent=(Math.round(v/10)*10).toLocaleString('en-US');$('#hr').textContent=t.toFixed(1);
+ $('#prod').textContent=Math.abs(v-1000)<50?'Stop here for the 1,000 g/mol product.':v>1975?'Stop here for the 2,000 g/mol product.':'The targets are 1,000 and 2,000 g/mol. Curve read from our simulation plot.'};
+tm.oninput=draw;const ro=new ResizeObserver(draw);ro.observe(mw);
+
+const C2=[['Cost to build','$10.83M','$5.26M',10.83,5.26],['Product price for a 15% return, per kg','$3.13','$2.91',3.13,2.91],['Energy per tonne','1.89 GJ','2.02 GJ',1.89,2.02],['Technology readiness, out of 9','9','4',9,4]];
+$('#cmp').innerHTML=C2.map(c=>{const m=Math.max(c[3],c[4]);return`<div><h4>${c[0]}</h4><div class="bar"><span>Batch</span><i style="width:${c[3]/m*100}%"></i><b>${c[1]}</b></div><div class="bar c"><span>Continuous</span><i style="width:${c[4]/m*100}%"></i><b>${c[2]}</b></div></div>`}).join('');
+
+/* Project tabs */
+const tabs=$$('.tabs button');
+const openTab=id=>{tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id,p=$('#'+t.getAttribute('aria-controls'));t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&p.hidden)p.classList.add('swap');p.hidden=!on})};
+tabs.forEach((t,i)=>{t.onclick=()=>openTab(t.getAttribute('aria-controls'));t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+3)%3];n.click();n.focus()}}});
+const fromHash=()=>{const h=location.hash.slice(1);if(tabs.some(t=>t.getAttribute('aria-controls')===h)){openTab(h);$('#'+h).scrollIntoView()}};
+openTab('p-pba');fromHash();addEventListener('hashchange',fromHash);
+
+/* Fischer-Tropsch train: values from Tables II, III, VI and VII of the report */
+const F=[['Gasoline','C₅–C₉','54.2%',61,374,23.4,25.5],['Kerosene','C₁₀–C₁₄','25.6%',64,428,7.0,8.2],['Diesel','C₁₅–C₂₁','11.8%',65,405,1.5,2.2]];
+$('#train').innerHTML=`<text x="0" y="98">Feed</text>`+F.map((f,i)=>{const x=78+i*150,y=46+i*60;return`<path d="M${i?x-86:52} ${y+(i?84:44)}H${x-4}${i?'':'M'+(x-13)+' '+(y+37)+'l9 7l-9 7'}"/><g class="col" data-i="${i}" role="button" tabindex="0" aria-label="${f[0]} column"><path style="stroke:none;pointer-events:all" d="M${x} ${y-30}h165v36h-101v124h-64z"/><path d="M${x+32} ${y}V${y-20}H${x+64}"/><text x="${x+70}" y="${y-12}">${f[0]}</text><rect x="${x}" y="${y}" width="64" height="124" rx="26"/>${[1,2,3,4].map(k=>`<path class="t" d="M${x+12} ${y+12+k*20}h40"/>`).join('')}</g><path d="M${x+32} ${y+126}V${i<2?y+144:y+142}H${i<2?x+64:x+68}"/>`}).join('')+`<text x="450" y="316">Wax</text>`;
+const cutAt=i=>{$$('#train .col').forEach((c,j)=>{c.classList.toggle('on',i===j);c.setAttribute('aria-pressed',i===j)});const f=F[i];swap($('#cut'),`<b>${f[2]} of the feed leaves as ${f[0].toLowerCase()} (${f[1]}).</b> The column has ${f[3]} stages and its base runs at ${f[4]} °C${f[4]>400?', hot enough to need a fired heater instead of steam':''}.`)};
+$$('#train .col').forEach((c,i)=>keys(c,()=>cutAt(i)));cutAt(0);
+$('#heat').innerHTML=F.map(f=>`<div><h4>${f[0]} column</h4><div class="bar w c"><span>Shortcut</span><i style="width:${f[5]/25.5*100}%"></i><b>${f[5].toFixed(1)} MW</b></div><div class="bar w"><span>Detailed</span><i style="width:${f[6]/25.5*100}%"></i><b>${f[6].toFixed(1)} MW</b></div></div>`).join('');
+
+/* Skills with the work behind each one */
+const C=['r-chen','Zheng Chen Lab, UC San Diego'],J=['r-jang','Computational NanoBio Technology Lab, Georgia Tech'],V=['r-vogel','2D Heterostructure Synthesis, Georgia Tech'],FT=['p-ft','Synthetic fuel separation, Georgia Tech'];
+const S=[
+['Battery fabrication',[['Bi–Li alloy synthesis',C,'Synthesized Bi–Li alloys for work on Bi-coated Li metal anodes.'],['Pellet and pouch cell assembly',C,'Fabricated pellet cells with Bi-coated Li metal anodes, and tested both pellet and pouch cells.'],['Sulfide solid electrolyte handling'],['Ball milling'],['Furnace processing'],['Glovebox operation'],['Tab welding']]],
+['Electrochemical testing',[['Impedance spectroscopy (EIS)',C,'Evaluated the interfacial resistance of fabricated pellet and pouch cells.']]],
+['Characterization and synthesis',[['SEM',C,'Characterized the surface morphology of Bi coatings on Cu substrates.'],['AFM',V,'Evaluated the surface morphology of indium selenide thin films across growth parameters.'],['XRD'],['XPS'],['Optical microscopy']]],
+['Modeling and computing',[['DFT',J,'Evaluated zinc adsorption on polypyrrole coatings. The results were published in 2025.'],['Molecular dynamics',J,'Prepared electrolyte configurations for simulations of Zn-ion interfaces.'],['MATLAB/Simulink',['p-pba','Capstone design, Georgia Tech'],'Cross-checked the Python reactor model, analyzed reaction kinetics, and compared reactor configurations.',FT,'Converted reactor output data into feed compositions for the simulation.'],['Aspen Plus',FT,'Modeled a three-column fuel separation with shortcut and detailed methods.',['p-mch','Process design, Georgia Tech'],'Modeled toluene hydrogenation, from reactor and separation design to process economics.'],['Materials Studio'],['Python',['p-pba','Capstone design, Georgia Tech'],'Modeled the batch polymerization reactor first in Python, then cross-checked it in MATLAB.'],['Linux']]],
+['Languages',[['Korean (native)'],['English (professional working proficiency)']]]];
+$('#groups').innerHTML=S.map(([h,a],i)=>`<div class="grp"><h3>${h}</h3><div class="chips">${a.map((s,j)=>s[1]?`<button data-s="${i},${j}">${s[0]}</button>`:`<span>${s[0]}</span>`).join('')}</div></div>`).join('');
+const show=b=>{const[i,j]=b.dataset.s.split(','),s=S[i][1][j];$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ swap($('#proof'),`<h3>${s[0]}</h3>`+[1,3].filter(k=>s[k]).map(k=>`<div class="ev"><p>${s[k+1]}</p><p class="at">${s[k][1]}</p><a class="btn" href="#${s[k][0]}">Go to this work</a></div>`).join(''))};
+$$('[data-s]').forEach(b=>b.onclick=()=>show(b));show($('[data-s="1,0"]'));
+$('#proof').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href').slice(1),t=$('#'+h);if(t.matches('.panel'))openTab(h);t.classList.remove('lit');void t.offsetWidth;setTimeout(()=>t.classList.add('lit'),350)});
+
+/* Nav underline follows the section in view */
+const nav=$$('#links a'),bar=$('#links');
+function track(){let a=$('#about').hidden?null:nav[0];nav.slice(1).forEach(x=>{if($(x.getAttribute('href')).getBoundingClientRect().top<innerHeight*.3)a=x});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=nav.at(-1);
+ nav.forEach(x=>x.classList.toggle('on',x===a));if(a&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=a.offsetLeft-80}
+addEventListener('scroll',track,{passive:true});track();
+
+const cp=$('#copy');cp.onclick=async()=>{try{await navigator.clipboard.writeText('suk086@ucsd.edu');cp.textContent='Email copied'}catch{cp.textContent='Select the address above to copy'}setTimeout(()=>cp.textContent='Copy email',2200)};
+}
+</script>
+</body>
+</html>
