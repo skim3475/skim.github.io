@@ -72,14 +72,16 @@ figcaption{font-weight:500;font-size:15px;color:var(--soft);margin-top:8px;line-
 <style>
 .cellbox{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
 #cell{display:block;width:100%;height:auto}#cell text{font:700 28px Geist,Arial,sans-serif}#cell .cap{font-size:25px;font-weight:600;fill:#606c38}
-#cell g{transition:transform .55s cubic-bezier(.3,1.2,.4,1)}.lay{cursor:pointer;outline:none}.lay .box{transition:filter .2s}
+#cell g{transition:transform .55s cubic-bezier(.3,1.2,.4,1)}.lay{cursor:pointer;outline:none}.lay .box{transition:filter .2s}.lay text{font-size:23px!important}.ink{fill:none;stroke:#283618;stroke-width:2.6;stroke-linejoin:round}.ink.b{opacity:0}.lay.on .ink.a{animation:boil .7s steps(1) infinite}.lay.on .ink.b{animation:boil .7s -.35s steps(1) infinite}@keyframes boil{0%{opacity:1}50%,100%{opacity:0}}
 .lay:hover .box{filter:brightness(1.06)}.lay:focus-visible .box{stroke:#bc6c25;stroke-width:4}
 #info{min-height:176px}#info h3{font-size:28px;margin-bottom:8px}
+#press{gap:12px;min-height:52px;font-size:21px;font-weight:600;color:#a55a1a;text-decoration:none}#press span{border-bottom:2px solid var(--hot);padding-bottom:2px}#press svg{width:34px;height:34px;transition:transform .6s cubic-bezier(.3,1.3,.4,1)}#press:hover svg{transform:rotate(30deg)}#press.tight svg{transform:rotate(180deg)}#press.tight:hover svg{transform:rotate(150deg)}
 .hint{font-size:15px;margin-top:12px}
 .role{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:14px clamp(24px,5vw,64px);padding:32px 0;border-top:2px solid var(--line)}
 .prev{margin-top:clamp(36px,5vw,64px)}.role.first{border-top:0;padding-top:0}.role h3+p{margin-top:6px}.when{color:var(--hot);font-weight:700;margin-top:6px}
 .lit{animation:lit 1.8s}@keyframes lit{0%,55%{background:var(--tint);box-shadow:0 0 0 14px var(--tint)}}
 .lab{background:var(--tint);border-radius:14px;padding:20px;margin-top:24px}
+.lab h3{font-weight:600}
 .lab .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 .seg{display:flex;gap:20px}
 .seg button,.steps button{border:0;border-bottom:1.5px solid transparent;background:none;min-height:44px;padding:0;font-weight:500;color:var(--soft);transition:color .2s,border-color .2s}.seg button:hover,.steps button:hover{color:var(--ink)}.seg [aria-pressed=true],.steps [aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
@@ -89,12 +91,12 @@ figcaption{font-weight:500;font-size:15px;color:var(--soft);margin-top:8px;line-
 .paper{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;border:solid var(--line);border-width:1px 0;padding:22px 0;text-decoration:none;transition:color .2s}
 .paper p{font-size:15px;line-height:1.45}.paper div{flex:1 1 420px}.paper strong{display:block;font-size:17px;line-height:1.35;margin-bottom:4px}.paper p b{font-weight:700;text-decoration:underline;text-underline-offset:3px}.paper>span{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.paper:hover{color:var(--hot)}
 @media(max-width:780px){.cellbox,.role{grid-template-columns:minmax(0,1fr)}#info{min-height:150px}}
-@media(max-width:560px){#chain .ring text{display:none}#zn circle{r:25px}#zn text{font-size:19px}}
+@media(max-width:560px){.lay text{font-size:26px!important}#chain .ring text{display:none}#zn circle{r:25px}#zn text{font-size:19px}}
 </style>
 <main>
 <section class="band" id="research"><div class="in"><h2>Current Research</h2>
 <div class="cellbox"><svg id="cell" viewBox="0 0 740 500" role="group" aria-label="Pellet cell in its pressure frame, with the layers inside enlarged. Choose a layer to read about it."></svg>
-<div><div id="info" aria-live="polite"></div><button class="btn" id="press">Tighten the bolts</button><p class="hint soft">Click a layer. Simplified and not to scale.</p></div></div>
+<div><div id="info" aria-live="polite"></div><button class="btn" id="press"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14.7 8.5v17L20 37 5.3 28.5V11.5z" fill="#bc6c25"/><path d="M20 12l7 4v8l-7 4-7-4v-8z" fill="#fff"/></svg><span></span></button><p class="hint soft">Click a layer. Simplified and not to scale.</p></div></div>
 
 <article class="role" id="r-chen"><div><h3>Zheng Chen Lab, UC San Diego</h3><p class="soft">Master’s student researcher<br>Advisor: Prof. Zheng Chen</p><p class="when">Sep 2026–Present</p></div>
 <ul><li>Study Bi-coated Li metal anodes to improve anode–solid electrolyte interfacial stability in Li–S batteries.</li><li>Synthesized Bi–Li alloys and fabricated pellet cells using Bi-coated Li metal anodes.</li><li>Evaluated interfacial resistance of fabricated pellet and pouch cells using electrochemical impedance spectroscopy (EIS).</li><li>Characterized the surface morphology of Bi coatings on Cu substrates using SEM.</li></ul></article>
@@ -196,28 +198,50 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const swap=(el,html)=>{el.innerHTML=html;el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')};
 const keys=(el,f)=>{el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})};
 
+/* Sujin's hand-drawn stars fall from top right to bottom left with one loop, then leave the screen */
+const sheet=new Image;sheet.src='photos/stars.webp';
+/* start delay (s), sideways offset, size, loop size, trail colour; same order as the sheet */
+const ST=[[0,0,1,1,'#eaa647'],[.2,-.17,.95,.8,'#283618'],[.12,.15,1,1.15,'#44781d'],[.3,.06,1,.7,'#d6c17a'],[.38,-.09,1,1.1,'#efc334'],[.46,.2,1.05,.9,'#606c38'],[.52,-.24,1.15,.75,'#eea33b'],[.58,.02,1.15,1,'#283618']];
+let flying=false;
+function stars(){
+ if(flying||matchMedia('(prefers-reduced-motion:reduce)').matches)return;flying=true;
+ const c=document.createElement('canvas'),g=c.getContext('2d'),W=innerWidth,H=innerHeight,q=Math.min(devicePixelRatio||1,2);
+ c.width=W*q;c.height=H*q;c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9';document.body.append(c);g.scale(q,q);g.lineCap='round';
+ const M=Math.min(W,H),z=Math.max(110,Math.min(190,M*.24)),ax=W+z,ay=-z,dx=-W-2*z,dy=H+2*z,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,D=1.6;
+ const at=(u,s)=>{const k=Math.min(1,Math.max(0,(u-.2)/.6)),a=2*Math.PI*k*k*(3-2*k),R=M*.21*s[3],o=s[1]*M,f=R*Math.sin(a),n=R*(1-Math.cos(a))+o;return[ax+dx*u+ux*f+uy*-n,ay+dy*u+uy*f+ux*n]};
+ let t0;const frame=now=>{t0??=now;const t=(now-t0)/1000;g.clearRect(0,0,W,H);let live=false;
+  ST.forEach((s,i)=>{const u=(t-s[0])/D;if(u<0){live=true;return}if(u>1.12)return;live=true;
+   g.strokeStyle=s[4];for(let j=0;j<16;j++){const p=at(u-j*.007,s),b=at(u-(j+1)*.007,s);g.globalAlpha=.55*(1-j/16)**1.5;g.lineWidth=(i?4:7)*(1-j/16)+.5;g.beginPath();g.moveTo(...p);g.lineTo(...b);g.stroke()}
+   g.globalAlpha=1;const[x,y]=at(u,s),w=z*s[2];g.save();g.translate(x,y);g.rotate(-u*7+i);if(sheet.complete&&sheet.naturalWidth)g.drawImage(sheet,i*200,0,200,200,-w/2,-w/2,w,w);g.restore()});
+  if(live)requestAnimationFrame(frame);else{c.remove();flying=false}};
+ requestAnimationFrame(frame)}
+
 /* Intro and About me share the graduation photo */
 const view=a=>{const go=()=>{$('#home').hidden=a;$('#about').hidden=!a;track()};
  if($('#about').hidden===!a)return;
  const t=document.startViewTransition&&scrollY<innerHeight?document.startViewTransition(go):go();
  Promise.resolve(t?.updateCallbackDone).then(()=>(a?$('#about h1'):$('#open')).focus({preventScroll:true}))};
-$('#open').onclick=()=>{view(true);scrollTo({top:0})};$('#back').onclick=()=>{view(false);scrollTo({top:0})};
-$('[data-about]').onclick=e=>{e.preventDefault();view(true);scrollTo({top:0})};$('[data-home]').onclick=e=>{e.preventDefault();view(false);scrollTo({top:0})};
+$('#open').onclick=()=>{view(true);scrollTo({top:0});stars()};$('#back').onclick=()=>{view(false);scrollTo({top:0})};
+$('[data-about]').onclick=e=>{e.preventDefault();view(true);scrollTo({top:0});stars()};$('[data-home]').onclick=e=>{e.preventDefault();view(false);scrollTo({top:0})};
 
 /* Pellet cell: frame on the left, enlarged layers on the right */
 const K='#283618';
 const L=[
- {n:'Cathode',h:84,f:'#415229',e:'#1c270f',c:'#fff',d:'At Georgia Tech, I built molecular models of cathode binder materials for simulations of Zn-ion interfaces.'},
- {n:'Solid electrolyte',h:120,f:'#fefae0',e:'#e3daa2',c:K,d:'I handle sulfide solid electrolytes, assemble pellet and pouch cells, and measure interfacial resistance with impedance spectroscopy.'},
- {n:'Bi coating',h:46,f:'#c27129',e:'#8f4d15',c:'#fff',d:'My current focus. I study whether a bismuth coating can make the anode–electrolyte interface more stable, and image coatings with SEM.'},
- {n:'Li metal anode',h:84,f:'#f8f9f6',e:'#c9cec1',c:K,d:'I synthesize Bi–Li alloys and build pellet cells with Bi-coated lithium metal anodes for Li–S batteries.'}];
+ {n:'Cathode',h:84,f:'#415229',e:'#303f1d',c:'#fff',d:'At Georgia Tech, I built molecular models of cathode binder materials for simulations of Zn-ion interfaces.'},
+ {n:'Solid electrolyte',h:120,f:'#fefae0',e:'#f2ecc4',c:K,d:'I handle sulfide solid electrolytes, assemble pellet and pouch cells, and measure interfacial resistance with impedance spectroscopy.'},
+ {n:'Bi coating',h:46,f:'#c27129',e:'#ab6120',c:'#fff',d:'My current focus. I study whether a bismuth coating can make the anode–electrolyte interface more stable, and image coatings with SEM.'},
+ {n:'Li metal anode',h:84,f:'#f8f9f6',e:'#e3e6de',c:K,d:'I synthesize Bi–Li alloys and build pellet cells with Bi-coated lithium metal anodes for Li–S batteries.'}];
+/* A slightly uneven pen line around a w by h block */
+let seed=11;const jit=k=>((seed=seed*16807%2147483647)/2147483647-.5)*k;
+const sketch=(w,h)=>{const p=[];for(let x=0;x<w;x+=60)p.push([x,0]);p.push([w,0],[w,h/2]);for(let x=w;x>0;x-=60)p.push([x,h]);p.push([0,h],[0,h/2]);
+ return'M'+p.map(([x,y])=>(x+jit(3)).toFixed(1)+' '+(y+jit(3)).toFixed(1)).join('L')+'z'};
 /* The cell is a strip of rendered frames: loose at 0, tight at N-1 */
 const N=8;
 $('#cell').innerHTML=`
 <svg x="0" y="0" width="310" height="460" viewBox="0 0 620 920"><image id="film" href="photos/cell-frames.webp" width="${620*8}" height="920"/></svg>
 <path id="zoom" fill="none" stroke="#606c38" stroke-width="2" stroke-dasharray="6 6"/>
 <text class="cap" x="155" y="492" text-anchor="middle">Pellet cell</text><text class="cap" x="542" y="492" text-anchor="middle">Inside, enlarged</text>`+
-L.map((l,i)=>`<linearGradient id="g${i}" x2="0" y2="1"><stop offset="0" stop-color="${l.e}"/><stop offset=".32" stop-color="${l.f}"/><stop offset=".68" stop-color="${l.f}"/><stop offset="1" stop-color="${l.e}"/></linearGradient><g class="lay" data-i="${i}" role="button" tabindex="0" aria-label="${l.n}"><rect class="box" width="360" height="${l.h}" rx="3" fill="url(#g${i})"/><text x="22" y="${l.h/2+10}" fill="${l.c}">${l.n}</text></g>`).join('');
+L.map((l,i)=>{const a=sketch(360,l.h),b=sketch(360,l.h);return`<linearGradient id="g${i}" x2="0" y2="1"><stop offset="0" stop-color="${l.e}"/><stop offset=".32" stop-color="${l.f}"/><stop offset=".68" stop-color="${l.f}"/><stop offset="1" stop-color="${l.e}"/></linearGradient><g class="lay" data-i="${i}" role="button" tabindex="0" aria-label="${l.n}"><path class="box" d="${a}" fill="url(#g${i})"/><path class="ink a" d="${a}"/><path class="ink b" d="${b}"/><text x="22" y="${l.h/2+8}" fill="${l.c}">${l.n}</text></g>`}).join('');
 let sel=2,tight=true,fr=0,tick;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const film=()=>{clearInterval(tick);const end=tight?N-1:0,set=()=>$('#film').setAttribute('x',-620*fr);
@@ -226,7 +250,7 @@ const film=()=>{clearInterval(tick);const end=tight?N-1:0,set=()=>$('#film').set
 const place=()=>{const gap=tight?0:17;let y=tight?82:56;const y0=y;
  $$('.lay').forEach((e,i)=>{e.style.transform=`translate(${i===sel?374:360}px,${y}px)`;y+=L[i].h+gap;e.classList.toggle('on',i===sel);e.setAttribute('aria-pressed',i===sel)});
  $('#zoom').setAttribute('d',`M180 293L352 ${y0}M180 327L352 ${y-gap}`);film();
- $('#press').textContent=tight?'Loosen the bolts':'Tighten the bolts'};
+ $('#press span').textContent=tight?'Loosen the bolts':'Tighten the bolts';$('#press').classList.toggle('tight',tight)};
 const pick=i=>{sel=i;place();swap($('#info'),`<h3>${L[i].n}</h3><p>${L[i].d}</p>`)};
 $$('.lay').forEach(e=>keys(e,()=>{tight=false;pick(+e.dataset.i)}));
 $('#press').onclick=()=>{tight=!tight;place()};tight=false;pick(2);
