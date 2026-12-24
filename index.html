@@ -12,14 +12,14 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;background:#fff}
 body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-.band{padding:clamp(48px,6.5vw,92px) max(5vw,18px)}.in{max-width:1080px;margin:auto}
+.band{padding:clamp(48px,6.5vw,92px) max(5vw,18px)}.in{max-width:920px;margin:auto}
 h1,h2,h3,p,ul,figure{margin:0}
 h2{font-size:clamp(27px,3.2vw,36px);line-height:1.12;letter-spacing:-.03em;font-weight:600;margin-bottom:clamp(26px,3.6vw,44px)}
 h3{font-size:22px;line-height:1.2;letter-spacing:-.01em;font-weight:700}
 a{color:inherit;text-underline-offset:4px}ul{padding-left:1.1em}li+li{margin-top:8px}li::marker{color:var(--hot)}
 img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#28361866;text-underline-offset:6px;transition:color .2s,text-decoration-color .2s}
-.btn:hover{color:var(--hot);text-decoration-color:currentColor}a.btn[href^=http]::after{content:"";width:9px;height:9px;margin-left:7px;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,86% 85%,86% 24%,10% 100%,0 90%,76% 14%,15% 14%)}.soft{color:var(--soft)}
+.btn:hover{color:var(--hot);text-decoration-color:currentColor}a.btn[target]::after,a.btn[href^=http]::after{content:"";width:9px;height:9px;margin-left:7px;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,86% 85%,86% 24%,10% 100%,0 90%,76% 14%,15% 14%)}.soft{color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:22px}
 .swap{animation:swap .35s}@keyframes swap{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
@@ -58,7 +58,7 @@ figcaption{font-weight:500;font-size:15px;color:var(--soft);margin-top:8px;line-
 <div><h1>Hi, I’m Sujin Kim.</h1>
 <p class="lead">I build batteries and study the interfaces inside them!</p>
 <p class="lead">M.S. student in Materials Science and Engineering at UC San Diego. B.S. in Chemical and Biomolecular Engineering from Georgia Tech.</p>
-<div class="acts"><a class="btn" href="#research">See my research</a><a class="btn" href="https://www.linkedin.com/in/sujin-kim-3a6983380">LinkedIn</a></div></div>
+<div class="acts"><a class="btn" href="#research">See my research</a><a class="btn" href="Sujin-Kim-CV.pdf" target="_blank" rel="noopener">CV</a><a class="btn" href="https://www.linkedin.com/in/sujin-kim-3a6983380">LinkedIn</a></div></div>
 <button class="pic" id="open" aria-label="About me"><img src="photos/portrait.jpg" alt="Sujin Kim in a graduation gown at Georgia Tech"><span>About me</span></button>
 </div>
 <div class="about" id="about" hidden>
@@ -99,7 +99,7 @@ figcaption{font-weight:500;font-size:15px;color:var(--soft);margin-top:8px;line-
 <div><div id="info" aria-live="polite"></div><button class="btn" id="press"><i id="nut" aria-hidden="true"></i><span></span></button><p class="hint soft">Click a layer. Simplified and not to scale.</p></div></div>
 
 <article class="role" id="r-chen"><div><h3>Zheng Chen Lab, UC San Diego</h3><p class="soft">Master’s student researcher<br>Advisor: Prof. Zheng Chen</p><p class="when">Sep 2026–Present</p></div>
-<ul><li>Study Bi-coated Li metal anodes to improve anode–solid electrolyte interfacial stability in Li–S batteries.</li><li>Synthesized Bi–Li alloys and fabricated pellet cells using Bi-coated Li metal anodes.</li><li>Evaluated interfacial resistance of fabricated pellet and pouch cells using electrochemical impedance spectroscopy (EIS).</li><li>Characterized the surface morphology of Bi coatings on Cu substrates using SEM.</li></ul></article>
+<ul><li>Develop Bi–⁠Li alloy anodes to improve anode–solid electrolyte interfacial stability in all-solid-state Li–⁠S batteries (M.S. thesis).</li><li>Synthesized Bi–⁠Li alloys and fabricated pellet cells using Bi–⁠Li alloy anodes with sulfide solid electrolytes.</li><li>Evaluated interfacial resistance of pellet and pouch cells using electrochemical impedance spectroscopy (EIS), and characterized Bi–⁠Li alloy electrode morphology using SEM.</li><li>Coated Bi on Cu current collectors and characterized coating morphology using SEM.</li></ul></article>
 <h2 class="prev">Previous Research</h2>
 <article class="role first" id="r-jang"><div><h3>Computational NanoBio Technology Lab, Georgia Tech</h3><p class="soft">Undergraduate research assistant<br>Advisor: Prof. Seung Soon Jang</p><p class="when">Jan 2024–Dec 2025</p></div>
 <div><ul><li>Used density functional theory (DFT) to evaluate zinc adsorption on polypyrrole coatings for Zn-ion battery anodes, comparing binding sites, doping motifs, and 3-, 6-, and 9-mer chains.</li><li>Compared polypyrrole and polythiophene using computed binding energies and molecular structures to assess candidate protective layers.</li><li>Built molecular models of cathode binder materials and prepared electrolyte configurations for molecular dynamics simulations of Zn-ion interfaces.</li></ul>
@@ -176,21 +176,23 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 .chips button{background:none;border:0;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#28361866;text-underline-offset:6px;transition:color .2s}.chips button:hover,.chips [aria-pressed=true]{color:#a55a1a;text-decoration-color:currentColor}
 #proof{position:sticky;top:92px;background:var(--tint);border-radius:14px;padding:26px;min-height:260px}#proof h3{font-size:28px;margin-bottom:10px}#proof .ev+.ev{margin-top:22px;padding-top:20px;border-top:2px solid var(--line)}#proof .at{color:#8f4f17;font-weight:700;margin:12px 0 18px}
 @media(max-width:780px){.sk{grid-template-columns:minmax(0,1fr)}#proof{top:auto;bottom:10px;min-height:0;padding:16px 18px;border:2px solid var(--ink)}#proof h3{font-size:20px;margin-bottom:4px}#proof p{font-size:15px;line-height:1.4}#proof .at{margin:4px 0 10px}#proof .ev+.ev{margin-top:12px;padding-top:12px}}
-.edu{padding-top:0}.edu article{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px clamp(28px,5vw,60px);align-items:center}.edu article+article{margin-top:28px}
-.edu img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover}.edu h3{font-size:26px;margin-bottom:4px}.edu small{display:block;font-size:13px;margin-top:6px;color:var(--soft)}
-@media(max-width:700px){.edu article{grid-template-columns:minmax(0,1fr)}.edu article+article{margin-top:40px}}
+.edu{padding-top:0}.edu .top{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:14px}.edu h2{margin:0}
+.edu article{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:4px 22px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.edu img{width:104px;height:78px;border-radius:6px;object-fit:cover}.edu h3{font-size:19px;font-weight:600;margin-bottom:3px}.edu article p{font-size:16px;line-height:1.45}.edu .when{margin:0;white-space:nowrap}.edu small{display:block;font-size:12px;color:var(--soft)}
+@media(max-width:700px){.edu article{grid-template-columns:76px minmax(0,1fr);gap:4px 16px;align-items:start}.edu img{width:76px;height:76px;grid-row:span 2}}
 footer{background:var(--ink);color:#fff;padding:26px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}footer h2{font-size:22px;margin:0}.mail{font-weight:700;font-size:18px;margin-right:auto}
 footer .acts{margin:0}footer .btn{font-size:16px;text-decoration-color:#ffffff80}footer .btn:hover{color:#dda15e}
 </style>
 <section class="band" id="skills"><div class="in sk"><div><h2>Skills</h2><p>Click an underlined skill to see where I used it.</p><div id="groups"></div></div><aside id="proof" aria-live="polite"></aside></div></section>
 
-<section class="band edu" id="education"><div class="in"><h2>Education</h2>
-<article><div><h3>UC San Diego</h3><p>M.S. in Materials Science and Engineering</p><p class="when">Sep 2026–Present</p></div><img src="photos/ucsd.jpg" alt="Geisel Library at UC San Diego under a clear blue sky" loading="lazy"></article>
-<article><div><h3>Georgia Institute of Technology</h3><p>B.S. in Chemical and Biomolecular Engineering<br>Minor in Materials Science and Engineering</p><p class="when">Dec 2025</p></div><div><img src="photos/georgia-tech.jpg" alt="Tech Tower at Georgia Tech against a blue sky" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Tech_Tower-7.jpg">Mistercontributer</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a>, cropped</small></div></article>
+<section class="band edu" id="education"><div class="in"><div class="top"><h2>Education</h2><a class="btn" href="Sujin-Kim-CV.pdf" target="_blank" rel="noopener">View my CV</a></div>
+<article><img src="photos/ucsd.jpg" alt="Geisel Library at UC San Diego" loading="lazy"><div><h3>UC San Diego</h3><p>M.S. in Materials Science and Engineering</p></div><p class="when">Sep 2026–Present</p></article>
+<article><img src="photos/georgia-tech.jpg" alt="Tech Tower at Georgia Tech" loading="lazy"><div><h3>Georgia Institute of Technology</h3><p>B.S. in Chemical and Biomolecular Engineering<br>Minor in Materials Science and Engineering</p></div><p class="when">Dec 2025</p></article>
+<small>Tech Tower photo: <a href="https://commons.wikimedia.org/wiki/File:Tech_Tower-7.jpg">Mistercontributer</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en">CC BY-SA 3.0</a>, cropped</small>
 </div></section>
 </main>
 <footer id="contact"><div class="in"><h2>Contact</h2><a class="mail" href="mailto:suk086@ucsd.edu">suk086@ucsd.edu</a>
-<div class="acts"><button class="btn" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/sujin-kim-3a6983380">LinkedIn</a></div></div></footer>
+<div class="acts"><button class="btn" id="copy">Copy email</button><a class="btn" href="Sujin-Kim-CV.pdf" target="_blank" rel="noopener">CV</a><a class="btn" href="https://www.linkedin.com/in/sujin-kim-3a6983380">LinkedIn</a></div></div></footer>
 
 <script>
 {
@@ -227,10 +229,9 @@ $('[data-about]').onclick=e=>{e.preventDefault();view(true);scrollTo({top:0});st
 /* Pellet cell: frame on the left, enlarged layers on the right */
 const K='#283618';
 const L=[
- {n:'Cathode',h:84,f:'#415229',e:'#303f1d',c:'#fff',d:'At Georgia Tech, I built molecular models of cathode binder materials for simulations of Zn-ion interfaces.'},
- {n:'Solid electrolyte',h:120,f:'#fefae0',e:'#f2ecc4',c:K,d:'I handle sulfide solid electrolytes, assemble pellet and pouch cells, and measure interfacial resistance with impedance spectroscopy.'},
- {n:'Bi coating',h:46,f:'#c27129',e:'#ab6120',c:'#fff',d:'My current focus. I study whether a bismuth coating can make the anode–electrolyte interface more stable, and image coatings with SEM.'},
- {n:'Li metal anode',h:84,f:'#f8f9f6',e:'#e3e6de',c:K,d:'I synthesize Bi–Li alloys and build pellet cells with Bi-coated lithium metal anodes for Li–S batteries.'}];
+ {n:'Cathode',h:96,f:'#415229',e:'#303f1d',c:'#fff',d:'At Georgia Tech, I built molecular models of cathode binder materials for simulations of Zn-ion interfaces.'},
+ {n:'Solid electrolyte',h:126,f:'#fefae0',e:'#f2ecc4',c:K,d:'I handle sulfide solid electrolytes, assemble pellet and pouch cells, and measure interfacial resistance with impedance spectroscopy.'},
+ {n:'Bi–Li alloy anode',h:112,f:'#c27129',e:'#ab6120',c:'#fff',d:'The focus of my M.S. thesis. I synthesize Bi–⁠Li alloys and test whether they make the interface with the solid electrolyte more stable in all-solid-state Li–⁠S batteries.'}];
 /* A slightly uneven pen line around a w by h block */
 let seed=11;const jit=k=>((seed=seed*16807%2147483647)/2147483647-.5)*k;
 const sketch=(w,h)=>{const p=[];for(let x=0;x<w;x+=60)p.push([x,0]);p.push([w,0],[w,h/2]);for(let x=w;x>0;x-=60)p.push([x,h]);p.push([0,h],[0,h/2]);
@@ -316,9 +317,9 @@ $('#heat').innerHTML=F.map(f=>`<div><h4>${f[0]} column</h4><div class="bar w c">
 /* Skills with the work behind each one */
 const C=['r-chen','Zheng Chen Lab, UC San Diego'],J=['r-jang','Computational NanoBio Technology Lab, Georgia Tech'],V=['r-vogel','2D Heterostructure Synthesis, Georgia Tech'],FT=['p-ft','Synthetic fuel separation, Georgia Tech'];
 const S=[
-['Battery fabrication',[['Bi–Li alloy synthesis',C,'Synthesized Bi–Li alloys for work on Bi-coated Li metal anodes.'],['Pellet and pouch cell assembly',C,'Fabricated pellet cells with Bi-coated Li metal anodes, and tested both pellet and pouch cells.'],['Sulfide solid electrolyte handling'],['Ball milling'],['Furnace processing'],['Glovebox operation'],['Tab welding']]],
+['Battery fabrication',[['Bi–Li alloy synthesis',C,'Synthesized Bi–⁠Li alloys for anodes in all-solid-state Li–⁠S batteries.'],['Pellet and pouch cell assembly',C,'Fabricated pellet cells using Bi–⁠Li alloy anodes with sulfide solid electrolytes, and tested both pellet and pouch cells.'],['Sulfide solid electrolyte handling'],['Ball milling'],['Furnace processing'],['Glovebox operation'],['Tab welding']]],
 ['Electrochemical testing',[['Impedance spectroscopy (EIS)',C,'Evaluated the interfacial resistance of fabricated pellet and pouch cells.']]],
-['Characterization and synthesis',[['SEM',C,'Characterized the surface morphology of Bi coatings on Cu substrates.'],['AFM',V,'Evaluated the surface morphology of indium selenide thin films across growth parameters.'],['XRD'],['XPS'],['Optical microscopy']]],
+['Characterization and synthesis',[['SEM',C,'Characterized the morphology of Bi–⁠Li alloy electrodes and of Bi coatings on Cu current collectors.'],['AFM',V,'Evaluated the surface morphology of indium selenide thin films across growth parameters.'],['XRD'],['XPS'],['Optical microscopy']]],
 ['Modeling and computing',[['DFT',J,'Evaluated zinc adsorption on polypyrrole coatings. The results were published in 2025.'],['Molecular dynamics',J,'Prepared electrolyte configurations for simulations of Zn-ion interfaces.'],['MATLAB/Simulink',['p-pba','Capstone design, Georgia Tech'],'Cross-checked the Python reactor model, analyzed reaction kinetics, and compared reactor configurations.',FT,'Converted reactor output data into feed compositions for the simulation.'],['Aspen Plus',FT,'Modeled a three-column fuel separation with shortcut and detailed methods.',['p-mch','Process design, Georgia Tech'],'Modeled toluene hydrogenation, from reactor and separation design to process economics.'],['Materials Studio'],['Python',['p-pba','Capstone design, Georgia Tech'],'Modeled the batch polymerization reactor first in Python, then cross-checked it in MATLAB.'],['Linux']]],
 ['Languages',[['Korean (native)'],['English (professional working proficiency)']]]];
 $('#groups').innerHTML=S.map(([h,a],i)=>`<div class="grp"><h3>${h}</h3><div class="chips">${a.map((s,j)=>s[1]?`<button data-s="${i},${j}">${s[0]}</button>`:`<span>${s[0]}</span>`).join('')}</div></div>`).join('');
