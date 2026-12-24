@@ -75,7 +75,7 @@ figcaption{font-weight:500;font-size:15px;color:var(--soft);margin-top:8px;line-
 #cell g{transition:transform .55s cubic-bezier(.3,1.2,.4,1)}.lay{cursor:pointer;outline:none}.lay .box{transition:filter .2s}.lay text{font-size:23px!important}.ink{fill:none;stroke:#283618;stroke-width:2.6;stroke-linejoin:round}.ink.b{opacity:0}.lay.on .ink.a{animation:boil .7s steps(1) infinite}.lay.on .ink.b{animation:boil .7s -.35s steps(1) infinite}@keyframes boil{0%{opacity:1}50%,100%{opacity:0}}
 .lay:hover .box{filter:brightness(1.06)}.lay:focus-visible .box{stroke:#bc6c25;stroke-width:4}
 #info{min-height:176px}#info h3{font-size:24px;font-weight:500;margin-bottom:8px}
-#press{gap:12px;min-height:52px;font-size:21px;font-weight:600;color:#a55a1a;text-decoration:none}#press svg{width:40px;height:40px;transition:transform .9s cubic-bezier(.45,0,.2,1)}#press:hover svg{transform:rotate(12deg)}#press.tight svg{transform:rotate(315deg)}#press.tight:hover svg{transform:rotate(303deg)}
+#press{gap:12px;min-height:52px;font-size:21px;font-weight:600;color:#a55a1a;text-decoration:none}#nut{flex:none;width:46px;height:46px;filter:drop-shadow(0 0 .7px #1b1b1acc) drop-shadow(0 1px 1.5px #0004);background:url(photos/nut.webp) 0 0/1200% 100%;transition:transform .2s}#press:hover #nut{transform:scale(1.07)}
 .hint{font-size:15px;margin-top:12px}
 .role{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:14px clamp(24px,5vw,64px);padding:32px 0;border-top:2px solid var(--line)}
 .prev{margin-top:clamp(36px,5vw,64px)}.role.first{border-top:0;padding-top:0}.role h3+p{margin-top:6px}.when{color:var(--hot);font-weight:700;margin-top:6px}
@@ -96,7 +96,7 @@ figcaption{font-weight:500;font-size:15px;color:var(--soft);margin-top:8px;line-
 <main>
 <section class="band" id="research"><div class="in"><h2>Current Research</h2>
 <div class="cellbox"><svg id="cell" viewBox="0 0 740 500" role="group" aria-label="Pellet cell in its pressure frame, with the layers inside enlarged. Choose a layer to read about it."></svg>
-<div><div id="info" aria-live="polite"></div><button class="btn" id="press"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M37.18 27.12L27.12 37.18L12.88 37.18L2.82 27.12L2.82 12.88L12.88 2.82L27.12 2.82L37.18 12.88z" fill="#1b1b1a" stroke="#1b1b1a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="15.4" fill="#3a3a38" stroke="#6b6b67" stroke-width="1"/></svg><span></span></button><p class="hint soft">Click a layer. Simplified and not to scale.</p></div></div>
+<div><div id="info" aria-live="polite"></div><button class="btn" id="press"><i id="nut" aria-hidden="true"></i><span></span></button><p class="hint soft">Click a layer. Simplified and not to scale.</p></div></div>
 
 <article class="role" id="r-chen"><div><h3>Zheng Chen Lab, UC San Diego</h3><p class="soft">Master’s student researcher<br>Advisor: Prof. Zheng Chen</p><p class="when">Sep 2026–Present</p></div>
 <ul><li>Study Bi-coated Li metal anodes to improve anode–solid electrolyte interfacial stability in Li–S batteries.</li><li>Synthesized Bi–Li alloys and fabricated pellet cells using Bi-coated Li metal anodes.</li><li>Evaluated interfacial resistance of fabricated pellet and pouch cells using electrochemical impedance spectroscopy (EIS).</li><li>Characterized the surface morphology of Bi coatings on Cu substrates using SEM.</li></ul></article>
@@ -247,10 +247,13 @@ const still=matchMedia('(prefers-reduced-motion:reduce)');
 const film=()=>{clearInterval(tick);const end=tight?N-1:0,set=()=>$('#film').setAttribute('x',-620*fr);
  if(still.matches){fr=end;return set()}
  tick=setInterval(()=>{if(fr===end)return clearInterval(tick);fr+=Math.sign(end-fr);set()},65)};
+/* The nut is 12 rendered frames, 5 degrees apart; a hexagon repeats every 60, so they loop */
+let nut=0,spin;const turn=()=>{cancelAnimationFrame(spin);const from=nut,to=tight?60:0,set=v=>{nut=v;$('#nut').style.backgroundPositionX=(Math.round(v)%12)/11*100+'%'};
+ if(still.matches)return set(to);let t0;const go=now=>{t0??=now;const t=Math.min(1,(now-t0)/950);set(from+(to-from)*(1-(1-t)**3));if(t<1)spin=requestAnimationFrame(go)};spin=requestAnimationFrame(go)};
 const place=()=>{const gap=tight?0:17;let y=tight?82:56;const y0=y;
  $$('.lay').forEach((e,i)=>{e.style.transform=`translate(${i===sel?374:360}px,${y}px)`;y+=L[i].h+gap;e.classList.toggle('on',i===sel);e.setAttribute('aria-pressed',i===sel)});
  $('#zoom').setAttribute('d',`M180 293L352 ${y0}M180 327L352 ${y-gap}`);film();
- $('#press span').textContent=tight?'Loosen the bolts':'Tighten the bolts';$('#press').classList.toggle('tight',tight)};
+ $('#press span').textContent=tight?'Loosen the bolts':'Tighten the bolts';turn()};
 const pick=i=>{sel=i;place();swap($('#info'),`<h3>${L[i].n}</h3><p>${L[i].d}</p>`)};
 $$('.lay').forEach(e=>keys(e,()=>{tight=false;pick(+e.dataset.i)}));
 $('#press').onclick=()=>{tight=!tight;place()};tight=false;pick(2);
